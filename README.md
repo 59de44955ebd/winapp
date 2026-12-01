@@ -1,6 +1,8 @@
 # WinApp
 
-WinApp is a simple Python GUI toolkit and WinAPI wrapper for Windows without any external dependancies.
+WinApp is a simple Python GUI toolkit and WinAPI wrapper for Windows without any external dependancies, other then Python and Windows itself.
+
+The idea is to allow to create small and fast Windows applications (`.exes`) using Python, applications that are based on the classic [Windows API](https://en.wikipedia.org/wiki/Windows_API) and written in a [Petzold](https://en.wikipedia.org/wiki/Charles_Petzold) style.
 
 ## Hello World Examples
 
@@ -54,24 +56,24 @@ main.run()
 
 ## Controls
 
-For the following 16 native Windows controls [wrappers](src/winapp/controls/) are provided that optionally also support [theming](src/winapp/controls_themed/) (light/dark mode):
+For the following 16 native [Windows controls](https://learn.microsoft.com/en-us/windows/win32/controls/window-controls) Python [wrapper classes](src/winapp/controls/) are provided that optionally also support [theming](src/winapp/controls_themed/) (light/dark mode):
 
-* button
-* combobox
-* comboboxex
-* edit
-* listbox
-* listview
-* progress
-* richedit
-* static
-* statusbar
-* tabcontrol
-* toolbar
-* tooltips
-* trackbar
-* treeview
-* updown
+* [Button](https://learn.microsoft.com/en-us/windows/win32/controls/buttons)
+* [ComboBox](https://learn.microsoft.com/en-us/windows/win32/controls/combo-boxes)
+* [ComboBoxEx](https://learn.microsoft.com/en-us/windows/win32/controls/comboboxex-control-reference)
+* [Edit](https://learn.microsoft.com/en-us/windows/win32/controls/edit-controls)
+* [ListBox](https://learn.microsoft.com/en-us/windows/win32/controls/list-boxes)
+* [ListView](https://learn.microsoft.com/en-us/windows/win32/controls/list-view-control-reference)
+* [Progress](https://learn.microsoft.com/en-us/windows/win32/controls/progress-bar-control-reference) (aka progress bar)
+* [RichEdit](https://learn.microsoft.com/en-us/windows/win32/controls/rich-edit-controls)
+* [Static](https://learn.microsoft.com/en-us/windows/win32/controls/static-controls)
+* [StatusBar](https://learn.microsoft.com/en-us/windows/win32/controls/status-bar-reference)
+* [TabControl](https://learn.microsoft.com/en-us/windows/win32/controls/tab-control-reference)
+* [ToolBar](https://learn.microsoft.com/en-us/windows/win32/controls/toolbar-control-reference)
+* [Tooltips](https://learn.microsoft.com/en-us/windows/win32/controls/tooltip-control-reference)
+* [TrackBar](https://learn.microsoft.com/en-us/windows/win32/controls/trackbar-control-reference) (aka slider)
+* [TreeView](https://learn.microsoft.com/en-us/windows/win32/controls/tree-view-control-reference)
+* [UpDown](https://learn.microsoft.com/en-us/windows/win32/controls/up-down-control-reference) (aka spin box)
 
 ## Concepts
 
@@ -126,7 +128,7 @@ main.show()
 main.run()
 ```
 
-And here how the contents of `resources.dll` caan be added to the frozen `.exe` when running `pyinstaller`:
+And here how the contents of `resources.dll` can be added to the frozen `.exe` when running `pyinstaller`:
 
 ```
 set APP_NAME=MyApp
