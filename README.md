@@ -30,7 +30,7 @@ main.run()
 ```
 ![](screenshots/hello_win11_dark.png)
 
-Same as above, but using the user's current theme, and switching the theme at runtime when the user changes the theme in the system settings:
+Same as above, but using the user's current theme, and switching dark/light mode at runtime when the user changes the theme in the system settings:
 ```python
 from winapp.mainwin_themed import *
 
