@@ -1,6 +1,6 @@
 # WinApp
 
-WinApp is a simple GUI toolkit and Windows API wrapper for Python without any external dependancies.
+WinApp is a simple Python GUI toolkit and WinAPI wrapper for Windows without any external dependancies.
 
 ## Hello World Examples
 
