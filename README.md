@@ -2,7 +2,7 @@
 
 WinApp is a simple Python GUI toolkit and WinAPI wrapper for Windows without any external dependancies, other then Python and Windows itself.
 
-The idea is to allow to create small and fast Windows applications (`.exes`) using Python, applications that are based on the classic [Windows API](https://en.wikipedia.org/wiki/Windows_API) and written in a [Petzold](https://en.wikipedia.org/wiki/Charles_Petzold) C style, with some OOP sugar added.
+The idea is to allow to create relatively small and fast Windows applications (`.exes`) using Python, applications that are based on the classic [Windows API](https://en.wikipedia.org/wiki/Windows_API) and basically written in a [Petzold](https://en.wikipedia.org/wiki/Charles_Petzold) C style, with some syntactic OOP sugar added on top.
 
 ## Hello World Examples
 
@@ -18,7 +18,7 @@ main.run()
 ```
 ![](screenshots/hello_win11.png)
 
-Same as above, but using dark mode:
+Same as above, but this time using dark mode:
 ```python
 from winapp.mainwin_themed import *
 
@@ -32,7 +32,7 @@ main.run()
 ```
 ![](screenshots/hello_win11_dark.png)
 
-Same as above, but using the user's current theme, and switching dark/light mode at runtime when the user changes the theme in the system settings:
+Same as above, but this time using the user's current theme, and switching dark/light mode at runtime when the user changes the theme in the system settings:
 ```python
 from winapp.mainwin_themed import *
 
