@@ -2,7 +2,7 @@
 
 WinApp is a simple Python GUI toolkit and WinAPI wrapper for Windows without any external dependancies, other then Python and Windows itself.
 
-The idea is to allow to create small and fast Windows applications (`.exes`) using Python, applications that are based on the classic [Windows API](https://en.wikipedia.org/wiki/Windows_API) and written in a [Petzold](https://en.wikipedia.org/wiki/Charles_Petzold) style.
+The idea is to allow to create small and fast Windows applications (`.exes`) using Python, applications that are based on the classic [Windows API](https://en.wikipedia.org/wiki/Windows_API) and written in a [Petzold](https://en.wikipedia.org/wiki/Charles_Petzold) C style, with some OOP sugar added.
 
 ## Hello World Examples
 
@@ -74,6 +74,8 @@ For the following 16 native [Windows controls](https://learn.microsoft.com/en-us
 * [TrackBar](https://learn.microsoft.com/en-us/windows/win32/controls/trackbar-control-reference) (aka slider)
 * [TreeView](https://learn.microsoft.com/en-us/windows/win32/controls/tree-view-control-reference)
 * [UpDown](https://learn.microsoft.com/en-us/windows/win32/controls/up-down-control-reference) (aka spin box)
+
+Note: Windows provides some more native controls, like [DateTime](https://learn.microsoft.com/en-us/windows/win32/controls/date-and-time-picker-control-reference), [Header](https://learn.microsoft.com/en-us/windows/win32/controls/header-control-reference), [MonthCal](https://learn.microsoft.com/en-us/windows/win32/controls/month-calendar-control-reference), [Pager](https://learn.microsoft.com/en-us/windows/win32/controls/pager-control-reference) or [SysLink](https://learn.microsoft.com/en-us/windows/win32/controls/syslink-control-entry), but those are a) rarely used and b) very difficult to theme, which is why no wrappers are provided for now.
 
 ## Concepts
 
