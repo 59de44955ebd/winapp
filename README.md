@@ -85,7 +85,7 @@ Both main windows (`MainWin`) and controls inherit from a simple base class call
 
 ### Windows messages and subclassing
 
-All windows, which includes controls, provide a method called `register_message_callback` (as well as `unregister_message_callback`) that allows to specify callback functions for received native Windows messages. For controls this is implemented by overwriting the internally used Windows procedure with a new one (which then automatically also calls the original procedure), a technique called [subclassing](https://learn.microsoft.com/en-us/windows/win32/Controls/subclassing-overview) in the Windows world.
+All windows, which includes wrapped controls, provide a method called `register_message_callback` (as well as `unregister_message_callback`) that allows to specify callback functions for received native Windows messages. For controls this is implemented by overwriting the internally used Windows procedure with a new one (which then automatically also calls the original procedure), a technique called [subclassing](https://learn.microsoft.com/en-us/windows/win32/Controls/subclassing-overview) in the Windows world.
 
 ### Custom events
 
@@ -99,7 +99,7 @@ While developing you can then load this compiled `resources.dll` as external mod
 
 When freezing with `pyinstaller`, then contents of `resources.dll` can be added to the final `.exe` file itself, so the frozen application does not depend on this `.dll` anymore.
 
-Here a minimal demo app that loads an application menu (i.e. the main window's menubar), an accelerator table and the application's icon either from an external resources.dll (at dev time) or from the frozen .exe itself:
+Here a minimal demo app that loads an application menu (i.e. the main window's menubar), an accelerator table and the application's window icon either from an external `resources.dll` (at dev time) or from the frozen `.exe` itself:
 
 ```python
 import os
