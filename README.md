@@ -83,9 +83,9 @@ Note: Windows provides some more native controls, like [DateTime](https://learn.
 
 Both main windows (`MainWin`) and controls inherit from a simple base class called `Window`. A window may or may not have a parent, and may or may not have children. When controls are embedded into a main window (or a custom container window with a custom window procedure), they are internally added to its children list. If dark/light mode is changed for the main window, this is (recursively) propagated to all children, which allows switching between dark and light mode even for complex GUIs with a single command.
 
-### Windows messages and subclassing
+### Window messages and subclassing
 
-All windows, which includes wrapped controls, provide a method called `register_message_callback` (as well as `unregister_message_callback`) that allows to specify callback functions for received [window messages](https://learn.microsoft.com/en-us/windows/win32/learnwin32/window-messages). For controls this is implemented by overwriting the internally used [window procedure](https://en.wikipedia.org/wiki/WindowProc) with a new one (which then automatically also calls the original procedure), a technique called [subclassing](https://learn.microsoft.com/en-us/windows/win32/Controls/subclassing-overview) in the Windows world.
+All windows, which includes wrapped controls, provide a method called `register_message_callback` (as well as `unregister_message_callback`) that allows to specify callback functions for received [window messages](https://learn.microsoft.com/en-us/windows/win32/learnwin32/window-messages). For controls this is implemented by overwriting the internally used [window procedure](https://en.wikipedia.org/wiki/WindowProc) (WindowProc) with a new one, which then also calls the original procedure. This technique is called [subclassing](https://learn.microsoft.com/en-us/windows/win32/Controls/subclassing-overview) in the Windows world.
 
 ### Custom events
 
