@@ -7,3 +7,5 @@
 /_old/
 /*.spec
 _backup.rar
+/src/winapp/const_c.py
+/src/winapp/dlls_c.py
