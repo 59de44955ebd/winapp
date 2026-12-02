@@ -74,7 +74,10 @@ class MainWin(Window):
         if left is None or top is None:
             rc = RECT()
             user32.GetClientRect(user32.GetDesktopWindow(), byref(rc))
-            left, top = (rc.right - width) // 2, (rc.bottom - height) // 2
+            if left is None:
+                left = (rc.right - width) // 2
+            if top is None:
+                top = (rc.bottom - height) // 2
 
         super().__init__(
             newclass.lpszClassName,
