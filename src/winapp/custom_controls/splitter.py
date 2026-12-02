@@ -1,21 +1,26 @@
-﻿from ..window import *
-from ..themes import *
-
-SPLITTER_SIZE = 4
+﻿from winapp.window import *
+from winapp.themes import *
 
 EVENT_SPLITTER_MOVING_STARTED = 2
 EVENT_SPLITTER_MOVED = 0
 EVENT_SPLITTER_MOVING = 1
 
-#SPLITTER_BRUSH_LIGHT = gdi32.CreateSolidBrush(0xF3F3F3)  # COLOR_3DFACE + 1
-#SPLITTER_BRUSH_DARK = DARK_BG_BRUSH
-
+SPLITTER_SIZE = 4
+SPLITTER_BRUSH = COLOR_3DFACE + 1
+SPLITTER_BRUSH_DARK = DARK_BG_BRUSH
 SPLITTER_BRUSH_MOVING = gdi32.CreateSolidBrush(0x808080)
 
 def _window_proc_callback(hwnd, msg, wparam, lparam):
     return user32.DefWindowProcW(hwnd, msg, wparam, lparam)
 
 _window_proc = WNDPROC(_window_proc_callback)
+
+_newclass = WNDCLASSEXW()
+_newclass.lpfnWndProc = _window_proc
+_newclass.style = CS_VREDRAW | CS_HREDRAW
+_newclass.lpszClassName = 'SplitterClass'
+_newclass.hbrBackground = SPLITTER_BRUSH
+user32.RegisterClassExW(byref(_newclass))
 
 
 ########################################
@@ -31,40 +36,38 @@ class Splitter(Window):
         pos_min = 0, pos_max = 0xffff, initial_pos = 0,
         is_vertical = False,
         is_reversed = False,
-        bg_brush = COLOR_3DFACE + 1,
-        bg_brush_dark = DARK_BG_BRUSH
     ):
         self.pos = initial_pos
+
         self.pos_min = pos_min
         self.pos_max = pos_max
+
         self.is_vertical = is_vertical
         self.is_reversed = is_reversed
-        self.bg_brush = bg_brush
-        self.bg_brush_dark = bg_brush_dark
 
         self.x = 0
         self.y = 0
 
-        newclass = WNDCLASSEXW()
-        newclass.lpfnWndProc = _window_proc
-        newclass.style = CS_VREDRAW | CS_HREDRAW
-        newclass.lpszClassName = 'SplitterClass'
-        newclass.hbrBackground = bg_brush
-        newclass.hCursor = user32.LoadCursorW(0, IDC_SIZENS if is_vertical else IDC_SIZEWE)
-        user32.RegisterClassExW(byref(newclass))
-
         super().__init__(
-            newclass.lpszClassName,
+            _newclass.lpszClassName,
             style = style,
             parent_window = parent_window,
             left = 0 if is_vertical else initial_pos,
             top = initial_pos if is_vertical else 0,
             width = 0 if is_vertical else SPLITTER_SIZE,
             height = SPLITTER_SIZE if is_vertical else 0,
-#            left = initial_pos,
-#            width = SPLITTER_SIZE,
-#            height = height
         )
+
+        h_cursor = user32.LoadCursorW(0, IDC_SIZENS if is_vertical else IDC_SIZEWE)
+
+        ########################################
+        #
+        ########################################
+        def _on_WM_SETCURSOR(hwnd, wparam, lparam):
+            user32.SetCursor(h_cursor)
+            return TRUE
+
+        self.register_message_callback(WM_SETCURSOR, _on_WM_SETCURSOR)
 
         ########################################
         #
@@ -89,7 +92,7 @@ class Splitter(Window):
                 else:
                     self.x = self.pos = max(min(pt.x, self.__pos_max), self.pos_min)
 
-            user32.SetWindowPos(self.hwnd, 0, self.x, self.y, 0, 0, SWP_NOSIZE)  # | SWP_NOZORDER | SWP_NOACTIVATE)
+            user32.SetWindowPos(self.hwnd, 0, self.x, self.y, 0, 0, SWP_NOSIZE)
             self.emit(EVENT_SPLITTER_MOVING)
 
         ########################################
@@ -132,7 +135,7 @@ class Splitter(Window):
         def _on_WM_LBUTTONUP(hwnd, wparam, lparam):
             user32.ReleaseCapture()
             self.unregister_message_callback(WM_MOUSEMOVE, _on_WM_MOUSEMOVE)
-            user32.SetClassLongPtrW(self.hwnd, GCLP_HBRBACKGROUND, self.bg_brush_dark if self.is_dark else self.bg_brush)
+            user32.SetClassLongPtrW(self.hwnd, GCLP_HBRBACKGROUND, SPLITTER_BRUSH_DARK if self.is_dark else SPLITTER_BRUSH)
             self.redraw_window()
 
             self.emit(EVENT_SPLITTER_MOVED)  #, self.x)
@@ -145,7 +148,7 @@ class Splitter(Window):
     ########################################
     def apply_theme(self, is_dark):
         self.is_dark = is_dark
-        user32.SetClassLongPtrW(self.hwnd, GCLP_HBRBACKGROUND, self.bg_brush_dark if self.is_dark else self.bg_brush)
+        user32.SetClassLongPtrW(self.hwnd, GCLP_HBRBACKGROUND, SPLITTER_BRUSH_DARK if self.is_dark else SPLITTER_BRUSH)
 
     ########################################
     # relative to parent
@@ -165,3 +168,64 @@ class Splitter(Window):
     def set_window_pos(self, x=0, y=0, width=0, height=0, hwnd_insert_after=0, flags=0):
         self.x, self.y = x, y
         user32.SetWindowPos(self.hwnd, hwnd_insert_after, x, y, width, height, flags)
+
+
+if __name__ == '__main__':
+    from winapp.mainwin_themed import *
+    from winapp.controls_themed.edit import *
+
+    main = MainWin(width = 480, height = 320, window_title = 'Splitter')
+
+    edit1 = Edit(
+        main,
+        style = WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_AUTOVSCROLL | ES_MULTILINE | ES_WANTRETURN,
+        window_title = 'Top'
+    )
+
+    edit2 = Edit(
+        main,
+        style = WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_AUTOVSCROLL | ES_MULTILINE | ES_WANTRETURN,
+        window_title = 'Bottom'
+    )
+
+    splitter = Splitter(main, style = WS_CHILD | WS_VISIBLE, is_vertical = True,  initial_pos = 130)
+
+    def update_layout(width = None, height = None):
+        if width is None:
+            rc = main.get_client_rect()
+            width, height = rc.right, rc.bottom
+
+        splitter.set_window_pos(
+            y = splitter.pos,
+            width = width,
+            height = SPLITTER_SIZE,
+            flags = SWP_NOZORDER | SWP_NOACTIVATE
+        )
+
+        edit1.set_window_pos(
+            width = width,
+            height = splitter.pos,
+            flags = SWP_NOMOVE | SWP_NOZORDER | SWP_NOACTIVATE
+        )
+
+        edit2.set_window_pos(
+            y = splitter.pos + SPLITTER_SIZE,
+            width = width,
+            height = height - splitter.pos - SPLITTER_SIZE,
+            flags = SWP_NOZORDER | SWP_NOACTIVATE
+        )
+
+        main.redraw_window()
+
+    splitter.connect(EVENT_SPLITTER_MOVED, update_layout)
+
+    def on_WM_SIZE(hwnd, wparam, lparam):
+        width, height = lparam & 0xFFFF, (lparam >> 16) & 0xFFFF
+        splitter.set_max(height - SPLITTER_SIZE)
+        update_layout(width, height)
+
+    main.register_message_callback(WM_SIZE, on_WM_SIZE)
+
+    main.apply_theme(True)
+    main.show()
+    main.run()
