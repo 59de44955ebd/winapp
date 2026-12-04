@@ -4,6 +4,12 @@ WinApp is a simple Python GUI toolkit and WinAPI wrapper for Windows without any
 
 The idea is to allow to create relatively small and fast Windows applications (`.exes`) using Python, applications that are based on the classic [Windows API](https://en.wikipedia.org/wiki/Windows_API) and basically written in a [Petzold](https://en.wikipedia.org/wiki/Charles_Petzold) C style, with some syntactic OOP sugar added on top.
 
+## Setup
+
+```
+pip install git+https://github.com/59de44955ebd/winapp.git
+```
+
 ## Hello World Examples
 
 ```python
