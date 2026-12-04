@@ -10,7 +10,8 @@ import os
 import sys
 import winapp.const as c
 
-winapp_dir = os.path.dirname(c.__file__)
+winapp_dir = sys.argv[1]
+
 total_code = ''
 
 ########################################
@@ -21,7 +22,7 @@ for fn in glob.glob(f'{winapp_dir}/**/*.py', recursive=True):
         continue
     with open(fn, 'r') as f:
         total_code += f.read()
-for src_dir in sys.argv[1:]:
+for src_dir in sys.argv[2:]:
     for fn in glob.glob(f'{src_dir}/**/*.py', recursive=True):
         with open(fn, 'r') as f:
             total_code += f.read() + ' '
@@ -31,7 +32,7 @@ for src_dir in sys.argv[1:]:
 # and only save those in const_c.py that do.
 # (we don't care about false positives, the goal here is to reduce the file/memory size in total)
 ########################################
-with open(f'{winapp_dir}\\const_c.py', 'w') as f:
+with open(f'{winapp_dir}\\const.py', 'w') as f:
     f.write('""" This is a "compiled" version containing only those constants that are actually used by the application """\n\n')
     d = c.__dict__
     for k in sorted(d.keys()):

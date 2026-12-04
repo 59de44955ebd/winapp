@@ -8,7 +8,8 @@ import os
 import sys
 import winapp.dlls as d
 
-winapp_dir = os.path.dirname(d.__file__)
+winapp_dir = sys.argv[1]
+
 exported_functions = [dll + '.' + f for dll in d.__dlls__ for f in dir(getattr(d, dll)) if f[0] != '_']
 total_code = ''
 
@@ -20,7 +21,7 @@ for fn in glob.glob(f'{winapp_dir}/**/*.py', recursive=True):
         continue
     with open(fn, 'r') as f:
         total_code += f.read() + ' '
-for src_dir in sys.argv[1:]:
+for src_dir in sys.argv[2:]:
     for fn in glob.glob(f'{src_dir}/**/*.py', recursive=True):
         with open(fn, 'r') as f:
             total_code += f.read() + ' '
@@ -58,7 +59,7 @@ for line in lines:
 ########################################
 #
 ########################################
-with open(f'{winapp_dir}\\dlls_c.py', 'w') as f:
+with open(f'{winapp_dir}\\dlls.py', 'w') as f:
     f.write('""" This is a "compiled" version containing only those dlls and functions that are actually used by the application """\n\n')
     f.write('from ctypes.wintypes import *\n')
     f.write('from .common_types import *\n\n')
