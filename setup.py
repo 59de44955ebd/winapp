@@ -8,8 +8,9 @@ setup(
     author='59de44955ebd',
     packages=[
         'winapp',
-        'winapp/controls',
-        'winapp/controls_themed',
-        'winapp/custom_controls',
+        'winapp.controls',
+        'winapp.controls_themed',
+        'winapp.custom_controls',
+        'winapp.utils',
     ],
 )
