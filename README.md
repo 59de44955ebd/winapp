@@ -130,7 +130,7 @@ For the interaction of windows/controls that are under your code control, instea
 
 ### Application resources and freezing executables
 
-Folder [tools](winapp/tools/) contains a script called [winapp/tools/rc_compile.py]() as well as a minimal set of binaries needed for compiling plain-text `.rc` recources files into a `resources.dll` file that contains all resources your application needs, e.g. menus, accelerator tables, dialogs, bitmaps, icons, a version resource, a manifest etc.
+Folder [tools](winapp/tools/) contains a script called [rc_compile.py](winapp/tools/rc_compile.py) as well as a minimal set of binaries needed for compiling plain-text `.rc` recources files into a `resources.dll` file that contains all resources your application needs, e.g. menus, accelerator tables, dialogs, bitmaps, icons, a version resource, a manifest etc.
 
 Executing the following command inside a resources folder would compile `resources.rc` and save both a `resources.dll` and a `resources.py` in the parent folder:
 ```
