@@ -30,7 +30,7 @@ python -m winapp.mainwin_themed
 from winapp.mainwin import *
 
 main = MainWin(
-    window_title = 'Hello World!',
+    window_text = 'Hello World!',
     width = 320, height = 240,
 )
 main.show()
@@ -43,7 +43,7 @@ Same as above, but this time using dark mode:
 from winapp.mainwin_themed import *
 
 main = MainWin(
-    window_title = 'Hello World!',
+    window_text = 'Hello World!',
     width = 320, height = 240,
 )
 main.apply_theme(True)
@@ -57,7 +57,7 @@ Same as above, but this time using the user's current theme, and switching dark/
 from winapp.mainwin_themed import *
 
 main = MainWin(
-    window_title = 'Hello World!',
+    window_text = 'Hello World!',
     width = 320, height = 240,
 )
 
@@ -157,7 +157,7 @@ else:
     HMOD_RESOURCES = kernel32.LoadLibraryW(os.path.join(APP_DIR, 'resources.dll'))
 
 main = MainWin(
-    window_title = 'MyApp',
+    window_text = 'MyApp',
     h_accel = user32.LoadAcceleratorsW(HMOD_RESOURCES, LPCWSTR(1)),
     h_icon = user32.LoadIconW(HMOD_RESOURCES, LPCWSTR(1)),
     h_menu = user32.LoadMenuW(HMOD_RESOURCES, LPCWSTR(1)),
