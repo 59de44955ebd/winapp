@@ -19,7 +19,7 @@ git clone https://github.com/59de44955ebd/winapp.git
 cd winapp
 pip install .
 ```
-To test if the installation was succesfull you could then run e.g. this:
+To check if everything works fine you might then run e.g. this:
 ```
 python -m winapp.mainwin_themed
 ```
