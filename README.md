@@ -24,6 +24,11 @@ To check if everything works fine you might then run e.g. this:
 python -m winapp.mainwin_themed
 ```
 
+For quick testing most controls also implement `__main__`, so you could alternatively e.g. also run this:
+```
+python -m winapp.controls_themed.tabcontrol
+```
+
 ## Hello World Examples
 
 ```python
