@@ -51,11 +51,11 @@ class StatusBar(Window):
                     sb_parts[i] = parts[i]
 
             sb_parts[num_parts - 1] = -1
-            user32.SendMessageW(self.hwnd, SB_SETPARTS, num_parts, sb_parts)
+            self.send_message(SB_SETPARTS, num_parts, sb_parts)
 
         # get height of statusbar
         rc = RECT()
-        user32.SendMessageW(self.hwnd, SB_GETRECT, 0, byref(rc))
+        self.send_message(SB_GETRECT, 0, byref(rc))
         self.height = rc.bottom
 
     ########################################
@@ -82,7 +82,7 @@ class StatusBar(Window):
                     sb_parts[i] = parts[i]
 
             sb_parts[num_parts - 1] = -1
-            user32.SendMessageW(self.hwnd, SB_SETPARTS, num_parts, sb_parts)
+            self.send_message(SB_SETPARTS, num_parts, sb_parts)
         else:
             sb_parts = (INT * 1)(-1)
             res = self.send_message(SB_SETPARTS, 1, sb_parts)
@@ -93,15 +93,15 @@ class StatusBar(Window):
     def set_text(self, msg = '', part = 0):
         if part == 0:
             # We prepend 2 extra spaces to take account of rounded corners in Win 11
-            user32.SendMessageW(self.hwnd, SB_SETTEXTW, 0, '  ' + msg if msg else '')
+            self.send_message(SB_SETTEXTW, 0, '  ' + msg if msg else '')
         else:
-            user32.SendMessageW(self.hwnd, SB_SETTEXTW, part, msg)
+            self.send_message(SB_SETTEXTW, part, msg)
 
     ########################################
     #
     ########################################
     def set_icon(self, hicon, part = 0):
-        user32.SendMessageW(self.hwnd, SB_SETICON, part, hicon)
+        self.send_message(SB_SETICON, part, hicon)
 
     ########################################
     #
@@ -112,13 +112,13 @@ class StatusBar(Window):
         for i in range(status_parts_count - 1):
             sb_parts[i] = width - sum(self.parts[i + 1:])
         sb_parts[status_parts_count - 1] = -1
-        user32.SendMessageW(self.hwnd, SB_SETPARTS, status_parts_count, sb_parts)
+        self.send_message(SB_SETPARTS, status_parts_count, sb_parts)
 
     ########################################
     #
     ########################################
     def update_size(self, width = 0):
-        user32.SendMessageW(self.hwnd, WM_SIZE, 0, 0)
+        self.send_message(WM_SIZE, 0, 0)
         if self.parts_right_aligned:
             self.right_align_parts(width)
 

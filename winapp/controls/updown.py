@@ -48,6 +48,14 @@ class UpDown(Window):
         super().destroy_window()
 
     ########################################
+    #
+    ########################################
+    def show(self, show_cmd = SW_SHOW):
+        super().show(show_cmd)
+        if self.hwnd_buddy:
+            user32.ShowWindow(self.hwnd_buddy, show_cmd)
+
+    ########################################
     # Special
     ########################################
     def set_window_pos(self, x, y, w, h, hwnd_insert_after=0, flags=0):

@@ -18,7 +18,6 @@ class Button(Window):
         left = 0, top = 0, width = 94, height = 23,
         window_title = 'OK',
         wrap_hwnd = None,
-        bg_color = 0xffffff
     ):
         super().__init__(
             WC_BUTTON,
@@ -29,25 +28,6 @@ class Button(Window):
             window_title = window_title,
             wrap_hwnd = wrap_hwnd
         )
-
-        self.bg_color = bg_color
-
-        self.parent_window.register_message_callback(WM_CTLCOLORBTN, self._on_WM_CTLCOLORBTN)
-
-    ########################################
-    #
-    ########################################
-    def destroy_window(self):
-        self.parent_window.unregister_message_callback(WM_CTLCOLORBTN, self._on_WM_CTLCOLORBTN)
-        super().destroy_window()
-
-    ########################################
-    #
-    ########################################
-    def _on_WM_CTLCOLORBTN(self, hwnd, wparam, lparam):
-        if lparam == self.hwnd:
-            gdi32.SetDCBrushColor(wparam, self.bg_color)
-            return gdi32.GetStockObject(DC_BRUSH)
 
 
 if __name__ == '__main__':

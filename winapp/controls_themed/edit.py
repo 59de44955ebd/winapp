@@ -10,16 +10,8 @@ class Edit(Edit):
     ########################################
     #
     ########################################
-    def __init__(
-        self,
-        *args,
-        bg_color_dark = DARK_CONTROL_BG_COLOR,
-        text_color_dark = DARK_TEXT_COLOR,
-        **kwargs
-    ):
+    def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.bg_color_dark = bg_color_dark
-        self.text_color_dark = text_color_dark
         self.has_client_edge = 'ex_style' in kwargs and kwargs['ex_style'] & WS_EX_CLIENTEDGE
 
     ########################################
@@ -62,9 +54,9 @@ class Edit(Edit):
     ########################################
     def _on_WM_CTLCOLOREDIT(self, hwnd, wparam, lparam):
         if lparam == self.hwnd:
-            gdi32.SetTextColor(wparam, self.text_color_dark)
-            gdi32.SetBkColor(wparam, self.bg_color_dark)
-            gdi32.SetDCBrushColor(wparam, self.bg_color_dark)
+            gdi32.SetTextColor(wparam, EDIT_DARK_TEXT_COLOR)
+            gdi32.SetBkColor(wparam, EDIT_DARK_BG_COLOR)
+            gdi32.SetDCBrushColor(wparam, EDIT_DARK_BG_COLOR)
             return gdi32.GetStockObject(DC_BRUSH)
 
 

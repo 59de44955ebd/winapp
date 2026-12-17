@@ -5,7 +5,7 @@ from winapp.window import *
 ########################################
 # Wrapper Class
 ########################################
-class TrackBar(Window):
+class Trackbar(Window):
 
     def __init__(
         self,
@@ -15,8 +15,6 @@ class TrackBar(Window):
         left = 0, top = 0, width = 0, height = 0,
         window_title = None,
         wrap_hwnd = None,
-
-        bg_color = 0xf0f0f0,
         range_min = 0,
         range_max = 100,
     ):
@@ -34,14 +32,11 @@ class TrackBar(Window):
         self.range_max = range_max
 
         if range_min != 0:
-            user32.SendMessageW(self.hwnd, TBM_SETRANGEMIN, FALSE, range_min)
+            self.send_message(TBM_SETRANGEMIN, FALSE, range_min)
         if range_min != 100:
-            user32.SendMessageW(self.hwnd, TBM_SETRANGEMAX, FALSE, range_max)
+            self.send_message(TBM_SETRANGEMAX, FALSE, range_max)
 
-        user32.SendMessageW(self.hwnd, TBM_SETPAGESIZE, 0, 0)
-
-        self.bg_color = bg_color
-        self.parent_window.register_message_callback(WM_CTLCOLORSTATIC, self._on_WM_CTLCOLORSTATIC)
+        self.send_message(TBM_SETPAGESIZE, 0, 0)
 
         # Makes slider scroll to click position
         def _on_WM_LBUTTONDOWN(hwnd, wparam, lparam):
@@ -59,27 +54,17 @@ class TrackBar(Window):
     #
     ########################################
     def destroy_window(self):
-        self.parent_window.unregister_message_callback(WM_CTLCOLORSTATIC, self._on_WM_CTLCOLORSTATIC)
         self.parent_window.unregister_message_callback(WM_HSCROLL, self._on_WM_HSCROLL)
         super().destroy_window()
-
-    ########################################
-    #
-    ########################################
-    def _on_WM_CTLCOLORSTATIC(self, hwnd, wparam, lparam):
-        if lparam == self.hwnd:
-            gdi32.SetDCBrushColor(wparam, self.bg_color)
-            return gdi32.GetStockObject(DC_BRUSH)
 
 
 if __name__ == '__main__':
     from winapp.mainwin import *
 
-    main = MainWin(width=280, height=240, window_title='TrackBar')
-    trackbar = TrackBar(
+    main = MainWin(width=280, height=240, window_title='Trackbar')
+    trackbar = Trackbar(
         main,
         left=20, top=20, width=220, height=20,
-        bg_color=0xffffff,
     )
     main.show()
     main.run()

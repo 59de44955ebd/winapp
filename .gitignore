@@ -1,12 +1,8 @@
 /build/
-/demos/
-/dist/
-/projects/
+/demos/build/
+/demos/dist/
 /releases/
 /stuff/
-/_old/
-/*.spec
+*.spec
 _backup.rar
-/src/winapp/const_c.py
-/src/winapp/dlls_c.py
 *.egg-info

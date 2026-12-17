@@ -4,10 +4,24 @@ WinApp is a simple Python GUI toolkit and WinAPI wrapper for Windows without any
 
 The idea is to allow to create relatively small and fast Windows applications (`.exes`) using Python, applications that are based on the classic [Windows API](https://en.wikipedia.org/wiki/Windows_API) and basically written in a [Petzold](https://en.wikipedia.org/wiki/Charles_Petzold) C style, with some syntactic OOP sugar added on top.
 
+Demo application [controls_demo](demos/controls_demo/) allows to see various controls etc. and switch between light and dark mode. 
+
+![](screenshots/controls_demo_win11_dark.png)
+
 ## Setup
 
 ```
 pip install git+https://github.com/59de44955ebd/winapp.git
+```
+or
+```
+git clone https://github.com/59de44955ebd/winapp.git
+cd winapp
+pip install .
+```
+To test if the installation was succesfull you could then run e.g. this:
+```
+python -m winapp.mainwin_themed
 ```
 
 ## Hello World Examples
@@ -62,26 +76,43 @@ main.run()
 
 ## Controls
 
-For the following 16 native [Windows controls](https://learn.microsoft.com/en-us/windows/win32/controls/window-controls) Python [wrapper classes](src/winapp/controls/) are provided that optionally also support [theming](src/winapp/controls_themed/) (light/dark mode):
+Python [wrapper classes](winapp/controls/) are provided for the following 26 native [Windows controls](https://learn.microsoft.com/en-us/windows/win32/controls/window-controls):
 
+* [Animation](https://learn.microsoft.com/en-us/windows/win32/controls/animation-control-reference)
 * [Button](https://learn.microsoft.com/en-us/windows/win32/controls/buttons)
 * [ComboBox](https://learn.microsoft.com/en-us/windows/win32/controls/combo-boxes)
 * [ComboBoxEx](https://learn.microsoft.com/en-us/windows/win32/controls/comboboxex-control-reference)
+* [DateTimePicker](https://learn.microsoft.com/en-us/windows/win32/controls/date-and-time-picker-control-reference)
 * [Edit](https://learn.microsoft.com/en-us/windows/win32/controls/edit-controls)
+* [Header](https://learn.microsoft.com/en-us/windows/win32/controls/header-control-reference)
+* [HotKey](https://learn.microsoft.com/en-us/windows/win32/controls/hot-key-control-reference)
+* [IpAddress](https://learn.microsoft.com/en-us/windows/win32/controls/ip-address-control-reference)
 * [ListBox](https://learn.microsoft.com/en-us/windows/win32/controls/list-boxes)
 * [ListView](https://learn.microsoft.com/en-us/windows/win32/controls/list-view-control-reference)
-* [Progress](https://learn.microsoft.com/en-us/windows/win32/controls/progress-bar-control-reference) (aka progress bar)
+* [MonthCalendar](https://learn.microsoft.com/en-us/windows/win32/controls/month-calendar-control-reference)
+* [Pager](https://learn.microsoft.com/en-us/windows/win32/controls/pager-control-reference)
+* [ProgressBar](https://learn.microsoft.com/en-us/windows/win32/controls/progress-bar-control-reference)
+* [Rebar](https://learn.microsoft.com/en-us/windows/win32/controls/rebar-control-reference)
 * [RichEdit](https://learn.microsoft.com/en-us/windows/win32/controls/rich-edit-controls)
+* [Scrollbar](https://learn.microsoft.com/en-us/windows/win32/controls/scroll-bars)
 * [Static](https://learn.microsoft.com/en-us/windows/win32/controls/static-controls)
 * [StatusBar](https://learn.microsoft.com/en-us/windows/win32/controls/status-bar-reference)
+* [SysLink](https://learn.microsoft.com/en-us/windows/win32/controls/syslink-control-entry)
 * [TabControl](https://learn.microsoft.com/en-us/windows/win32/controls/tab-control-reference)
-* [ToolBar](https://learn.microsoft.com/en-us/windows/win32/controls/toolbar-control-reference)
+* [Toolbar](https://learn.microsoft.com/en-us/windows/win32/controls/toolbar-control-reference)
 * [Tooltips](https://learn.microsoft.com/en-us/windows/win32/controls/tooltip-control-reference)
-* [TrackBar](https://learn.microsoft.com/en-us/windows/win32/controls/trackbar-control-reference) (aka slider)
+* [Trackbar](https://learn.microsoft.com/en-us/windows/win32/controls/trackbar-control-reference) (aka slider)
 * [TreeView](https://learn.microsoft.com/en-us/windows/win32/controls/tree-view-control-reference)
 * [UpDown](https://learn.microsoft.com/en-us/windows/win32/controls/up-down-control-reference) (aka spin box)
 
-Note: Windows provides some more native controls, like [DateTime](https://learn.microsoft.com/en-us/windows/win32/controls/date-and-time-picker-control-reference), [Header](https://learn.microsoft.com/en-us/windows/win32/controls/header-control-reference), [MonthCal](https://learn.microsoft.com/en-us/windows/win32/controls/month-calendar-control-reference), [Pager](https://learn.microsoft.com/en-us/windows/win32/controls/pager-control-reference) or [SysLink](https://learn.microsoft.com/en-us/windows/win32/controls/syslink-control-entry), but those are a) rarely used and b) very difficult to theme, which is why no wrappers are provided for now.
+All controls optionally also support [theming](winapp/controls_themed/) (light/dark mode).
+
+## Custom Controls
+
+Mainly for demonstration purposes, to show how custom controls can be written, 2 [custom controls](winapp/custom_controls) are provided:
+
+* [Slider](winapp/custom_controls/slider.py)
+* [Splitter](winapp/custom_controls/splitter.py)
 
 ## Concepts
 
@@ -99,7 +130,12 @@ For the interaction of windows/controls that are under your code control, instea
 
 ### Application resources and freezing executables
 
-Folder [tools/rc_compile](tools/rc_compile/) contains some binaries needed for compiling plain-text `.rc` recources files into a `resources.dll` file that contains all resources your application needs, e.g. menus, accelerator tables, dialogs, bitmaps, icons, a version resource, a manifest etc. See [tools/make_resources_dll.cmd](tools/make_resources_dll.cmd) for usage.
+Folder [tools](winapp/tools/) contains a script called [winapp/tools/rc_compile.py]() as well as a minimal set of binaries needed for compiling plain-text `.rc` recources files into a `resources.dll` file that contains all resources your application needs, e.g. menus, accelerator tables, dialogs, bitmaps, icons, a version resource, a manifest etc.
+
+Executing the following command inside a resources folder would compile `resources.rc` and save both a `resources.dll` and a `resources.py` in the parent folder:
+```
+python -m winapp.tools.rc_compile resources.rc ..
+```
 
 While developing you can then load this compiled `resources.dll` as external module.
 
@@ -111,6 +147,7 @@ Here a minimal demo app that loads an application menu (i.e. the main window's m
 import os
 import sys
 from winapp.mainwin import *
+from resources import *
 
 IS_FROZEN = getattr(sys, 'frozen', False)
 if IS_FROZEN:

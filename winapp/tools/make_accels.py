@@ -1,0 +1,65 @@
+"""
+This script exports all key shortcuts found in a file called 'menu.rc' (in the CWD) as accelerator resource file 'accels.rc'
+"""
+import os
+import sys
+
+if __name__ == '__main__':
+    if len(sys.argv) < 3:
+        print('Usage: make_accels.py <menu-rc-file> <accels-rc-file> [accels-combine-text-file]')
+        sys.exit()
+
+    RC_FILE_MENU = sys.argv[1]
+    RC_FILE_ACCELS = sys.argv[2]
+    ACCELS_COMBINE_FILE = sys.argv[3] if len(sys.argv) > 3 else None
+
+    VKEY_NAME_MAP = {
+        'Del': 'DELETE',
+        'Plus': 'OEM_PLUS',
+        'Minus': 'OEM_MINUS',
+        'Enter': 'RETURN',
+        'Left': 'LEFT',
+        'Right': 'RIGHT',
+    }
+
+    with open(RC_FILE_MENU, 'r') as f:
+        lines = [l.strip() for l in f.read().split('\n')]
+
+    lines_new = []
+    for line in lines:
+        if line.startswith('MENUITEM '):
+            parts = line[9:].strip().split(',')
+            if len(parts) < 2:
+                continue
+            if '\\t' not in parts[0]:
+                continue
+
+            acc = parts[0][parts[0].index('\\t') + 2:-1]
+
+            has_plus = '+' in acc
+            letter = acc[acc.rindex('+') + 1:] if has_plus else acc
+
+            if letter in VKEY_NAME_MAP:
+                letter = VKEY_NAME_MAP[letter]
+
+            line_new = '  ' + (f'"{letter}"' if len(letter) == 1 else f'VK_{letter}') + f', {parts[1]}, NOINVERT, '
+            if has_plus:
+                if 'Alt+' in acc:
+                    line_new += 'ALT, '
+                if 'Ctrl+' in acc:
+                    line_new += 'CONTROL, '
+                if 'Shift+' in acc:
+                    line_new += 'SHIFT, '
+
+            line_new += 'VIRTKEY'
+            lines_new.append(line_new)
+
+    if ACCELS_COMBINE_FILE:
+        with open(ACCELS_COMBINE_FILE, 'r') as g:
+            text = g.read().strip()
+            lines_new += ['  ' + l.strip() for l in text.split('\n')]
+
+    with open(RC_FILE_ACCELS, 'w') as f:
+        f.write('#include "windows.h"\n#include "resources.h"\n\n1 ACCELERATORS\n{\n')
+        f.write('\n'.join(lines_new))
+        f.write('\n}\n\n')

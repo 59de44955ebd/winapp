@@ -1,18 +1,6 @@
 from winapp.controls.tabcontrol import *
 from winapp.themes import *
 
-DARK_TABBAR_BG_BRUSH = gdi32.CreateSolidBrush(0x101010)
-DARK_TAB_BG_BRUSH = DARK_BG_BRUSH
-DARK_TAB_ROLLOVER_BG_BRUSH = gdi32.CreateSolidBrush(0x303030)
-DARK_TAB_SELECTED_BG_BRUSH = gdi32.CreateSolidBrush(0x3B3B3B)
-DARK_TAB_BORDER_BRUSH = gdi32.CreateSolidBrush(0x484848)
-
-TABBAR_BG_BRUSH = gdi32.CreateSolidBrush(0xF0F0F0)
-TAB_BG_BRUSH = gdi32.CreateSolidBrush(0xF3F3F3)
-TAB_SELECTED_BG_BRUSH = gdi32.CreateSolidBrush(0xF9F9F9)
-TAB_ROLLOVER_BG_BRUSH = gdi32.CreateSolidBrush(0xEDEDED)
-TAB_BORDER_BRUSH = gdi32.CreateSolidBrush(0xE5E5E5)
-
 
 ########################################
 # Wrapper Class
@@ -25,51 +13,39 @@ class TabControl(TabControl):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-        self._hover_index = -1
+        self.hover_index = -1
         self.hwnd_updown = None
 
-        self.register_message_callback(WM_PAINT, self._on_WM_PAINT)
-        self.register_message_callback(WM_SIZE, self._on_WM_SIZE)
+    ########################################
+    #
+    ########################################
+    def apply_theme(self, is_dark):
+        if is_dark == self.is_dark:
+            return
+        super().apply_theme(is_dark)
 
-        ########################################
-        # Prevents visual artifacts around the UpDown control
-        ########################################
-        def _on_WM_HSCROLL(hwnd, wparam, lparam):
-            user32.RedrawWindow(self.hwnd, 0, 0, RDW_INVALIDATE)
+        if is_dark:
+            self.register_message_callback(WM_PAINT, self._on_WM_PAINT)
+            self.register_message_callback(WM_SIZE, self._on_WM_SIZE)
 
-        self.register_message_callback(WM_HSCROLL, _on_WM_HSCROLL)
+            self.register_message_callback(WM_HSCROLL, self._on_WM_HSCROLL)
+            self.register_message_callback(WM_MOUSEMOVE, self._on_WM_MOUSEMOVE)
+            self.register_message_callback(WM_MOUSELEAVE, self._on_WM_MOUSELEAVE)
 
-        ########################################
-        #
-        ########################################
-        def _on_WM_MOUSEMOVE(hwnd, wparam, lparam):
-            x, y = lparam & 0xFFFF, (lparam >> 16) & 0xFFFF
-            pt = POINT(x, y)
-            idx = self.send_message(TCM_HITTEST, 0, byref(TCHITTESTINFO(pt, 0)))
+        else:
+            self.unregister_message_callback(WM_PAINT, self._on_WM_PAINT)
+            self.unregister_message_callback(WM_SIZE, self._on_WM_SIZE)
 
-            if idx != self._hover_index:
-                rc = RECT()
-                if self._hover_index >= 0:
-                    self.send_message(TCM_GETITEMRECT, self._hover_index, byref(rc))
-                    user32.InvalidateRect(self.hwnd, byref(rc), TRUE)
-                self._hover_index = idx
-                if self._hover_index >= 0:
-                    self.send_message(TCM_GETITEMRECT, self._hover_index, byref(rc))
-                    user32.InvalidateRect(self.hwnd, byref(rc), TRUE)
+            self.unregister_message_callback(WM_HSCROLL, self._on_WM_HSCROLL)
+            self.unregister_message_callback(WM_MOUSEMOVE, self._on_WM_MOUSEMOVE)
+            self.unregister_message_callback(WM_MOUSELEAVE, self._on_WM_MOUSELEAVE)
 
-        self.register_message_callback(WM_MOUSEMOVE, _on_WM_MOUSEMOVE)
+        if self.hwnd_updown:
+            uxtheme.SetWindowTheme(self.hwnd_updown, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
 
-        ########################################
-        #
-        ########################################
-        def _on_WM_MOUSELEAVE(hwnd, wparam, lparam):
-            if self._hover_index >= 0:
-                rc = RECT()
-                self.send_message(TCM_GETITEMRECT, self._hover_index, byref(rc))
-                self._hover_index = -1
-                user32.InvalidateRect(self.hwnd, byref(rc), TRUE)
-
-        self.register_message_callback(WM_MOUSELEAVE, _on_WM_MOUSELEAVE)
+        hwnd_tooltips = self.send_message(TCM_GETTOOLTIPS, 0, 0)
+        if hwnd_tooltips:
+            uxtheme.SetWindowTheme(hwnd_tooltips, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
 
     ########################################
     #
@@ -78,33 +54,38 @@ class TabControl(TabControl):
         ps = PAINTSTRUCT()
         hdc = user32.BeginPaint(hwnd, byref(ps))
         gdi32.SetBkMode(hdc, TRANSPARENT)
-        gdi32.SetTextColor(hdc, DARK_TEXT_COLOR if self.is_dark else 0x000000)
+        gdi32.SetTextColor(hdc, TABCONTROL_DARK_TEXT_COLOR)
         gdi32.SelectObject(hdc, self.h_font)
 
         # Tabbar background
-        user32.FillRect(hdc, byref(ps.rcPaint), DARK_TABBAR_BG_BRUSH if self.is_dark else TABBAR_BG_BRUSH)
+        gdi32.SetDCBrushColor(hdc, TABCONTROL_DARK_BG_COLOR)
+        user32.FillRect(hdc, byref(ps.rcPaint),  gdi32.GetStockObject(DC_BRUSH))
 
         # Tabbar bottom border
         ps.rcPaint.top = ps.rcPaint.bottom - 1
-        user32.FillRect(hdc, byref(ps.rcPaint), DARK_TAB_BORDER_BRUSH if self.is_dark else TAB_BORDER_BRUSH)
+        gdi32.SetDCBrushColor(hdc, TABCONTROL_DARK_TAB_BORDER_COLOR)
+        user32.FillRect(hdc, byref(ps.rcPaint),  gdi32.GetStockObject(DC_BRUSH))
 
-        buf = create_unicode_buffer(MAX_TAB_TEXT_LEN)
         tc_item = TCITEMW()
-        tc_item.mask = TCIF_TEXT | TCIF_IMAGE
+        tc_item.mask = TCIF_TEXT
         tc_item.cchTextMax = MAX_TAB_TEXT_LEN
-        tc_item.pszText = cast(buf, LPWSTR)
+        tc_item.pszText = cast(create_unicode_buffer(MAX_TAB_TEXT_LEN), LPWSTR)
+
+        h_imagelist = self.send_message(TCM_GETIMAGELIST, 0, 0)
+        if h_imagelist:
+            tc_item.mask |= TCIF_IMAGE
 
         rc = RECT()
-
         selected_index = self.send_message(TCM_GETCURSEL, 0, 0)
         for idx in range(self.send_message(TCM_GETITEMCOUNT, 0, 0)):
             self.send_message(TCM_GETITEMRECT, idx, byref(rc))
             rc.left -= 1
-            if idx != selected_index:
-                rc.top += 2
+            if idx == selected_index:
+                rc.top -= 2
 
             # Tab border
-            user32.FillRect(hdc, byref(rc), DARK_TAB_BORDER_BRUSH if self.is_dark else TAB_BORDER_BRUSH)
+            gdi32.SetDCBrushColor(hdc, TABCONTROL_DARK_TAB_BORDER_COLOR)
+            user32.FrameRect(hdc, byref(rc), gdi32.GetStockObject(DC_BRUSH))
 
             # Tab background
             rc.left += 1
@@ -112,22 +93,32 @@ class TabControl(TabControl):
             rc.top += 1
             if idx == selected_index:
                 rc.bottom += 1
-                user32.FillRect(hdc, byref(rc), DARK_TAB_SELECTED_BG_BRUSH if self.is_dark else TAB_SELECTED_BG_BRUSH)
-            elif idx == self._hover_index:
-                user32.FillRect(hdc, byref(rc), DARK_TAB_ROLLOVER_BG_BRUSH if self.is_dark else TAB_ROLLOVER_BG_BRUSH)
+                gdi32.SetDCBrushColor(hdc, TABCONTROL_DARK_TAB_SELECTED_BG_COLOR)
+            elif idx == self.hover_index:
+                gdi32.SetDCBrushColor(hdc, TABCONTROL_DARK_TAB_ROLLOVER_BG_COLOR)
             else:
-                user32.FillRect(hdc, byref(rc), DARK_TAB_BG_BRUSH if self.is_dark else TAB_BG_BRUSH)
+                gdi32.SetDCBrushColor(hdc, TABCONTROL_DARK_TAB_BG_COLOR)
+            user32.FillRect(hdc, byref(rc), gdi32.GetStockObject(DC_BRUSH))
+
+            # Tab icon
+            if h_imagelist:
+                comctl32.ImageList_Draw(h_imagelist, idx, hdc, rc.left + 6, rc.top + 1, ILD_NORMAL)
+                rc.left += 28
+                rc.top += 3
+            else:
+                rc.left += 6
+                rc.top += 2
 
             # Tab text
             self.send_message(TCM_GETITEMW, idx, byref(tc_item))
-            user32.DrawTextW(hdc, buf.value, -1, rc, DT_SINGLELINE | DT_CENTER | DT_VCENTER | DT_END_ELLIPSIS)
+            user32.DrawTextW(hdc, tc_item.pszText, -1, rc, DT_SINGLELINE | DT_LEFT | DT_SINGLELINE | DT_TOP | DT_END_ELLIPSIS)
 
         user32.EndPaint(hwnd, byref(ps))
 
         if self.hwnd_updown is None:
             self.hwnd_updown = user32.FindWindowExW(self.hwnd, NULL, 'msctls_updown32', '')
             if self.hwnd_updown:
-                uxtheme.SetWindowTheme(self.hwnd_updown, 'DarkMode_Explorer' if self.is_dark else 'Explorer', None)
+                uxtheme.SetWindowTheme(self.hwnd_updown, 'DarkMode_Explorer', None)
 
         return FALSE
 
@@ -138,22 +129,41 @@ class TabControl(TabControl):
         if self.hwnd_updown is None:
             self.hwnd_updown = user32.FindWindowExW(self.hwnd, NULL, 'msctls_updown32', '')
             if self.hwnd_updown:
-                uxtheme.SetWindowTheme(self.hwnd_updown, 'DarkMode_Explorer' if self.is_dark else 'Explorer', None)
+                uxtheme.SetWindowTheme(self.hwnd_updown, 'DarkMode_Explorer', None)
+
+    ########################################
+    # Prevents visual artifacts around the UpDown control
+    ########################################
+    def _on_WM_HSCROLL(self, hwnd, wparam, lparam):
+        self.redraw_window(flags = RDW_INVALIDATE)
 
     ########################################
     #
     ########################################
-    def apply_theme(self, is_dark):
-        if is_dark == self.is_dark:
-            return
-        super().apply_theme(is_dark)
+    def _on_WM_MOUSEMOVE(self, hwnd, wparam, lparam):
+        x, y = lparam & 0xFFFF, (lparam >> 16) & 0xFFFF
+        pt = POINT(x, y)
+        idx = self.send_message(TCM_HITTEST, 0, byref(TCHITTESTINFO(pt, 0)))
 
-        if self.hwnd_updown:
-            uxtheme.SetWindowTheme(self.hwnd_updown, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
+        if idx != self.hover_index:
+            rc = RECT()
+            if self.hover_index >= 0:
+                self.send_message(TCM_GETITEMRECT, self.hover_index, byref(rc))
+                user32.InvalidateRect(self.hwnd, byref(rc), TRUE)
+            self.hover_index = idx
+            if self.hover_index >= 0:
+                self.send_message(TCM_GETITEMRECT, self.hover_index, byref(rc))
+                user32.InvalidateRect(self.hwnd, byref(rc), TRUE)
 
-        hwnd_tooltips = self.send_message(TCM_GETTOOLTIPS, 0, 0)
-        if hwnd_tooltips:
-            uxtheme.SetWindowTheme(hwnd_tooltips, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
+    ########################################
+    #
+    ########################################
+    def _on_WM_MOUSELEAVE(self, hwnd, wparam, lparam):
+        if self.hover_index >= 0:
+            rc = RECT()
+            self.send_message(TCM_GETITEMRECT, self.hover_index, byref(rc))
+            self.hover_index = -1
+            user32.InvalidateRect(self.hwnd, byref(rc), TRUE)
 
 
 if __name__ == '__main__':

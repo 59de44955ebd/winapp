@@ -1,9 +1,6 @@
 from winapp.controls.listbox import *
 from winapp.themes import *
 
-LISTBOX_DARK_BG_COLOR = 0x161616
-LISTBOX_DARK_BG_BRUSH = gdi32.CreateSolidBrush(LISTBOX_DARK_BG_COLOR)
-
 
 ########################################
 # Wrapper Class
@@ -34,38 +31,43 @@ class ListBox(ListBox):
 
         uxtheme.SetWindowTheme(self.hwnd, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
 
-        if is_dark:
-            self.parent_window.register_message_callback(WM_CTLCOLORLISTBOX, self._on_WM_CTLCOLORLISTBOX)
-            if self.has_client_edge:
+        if self.has_client_edge:
+            rc = self.get_window_rect()
+            user32.MapWindowPoints(None, self.parent_window.hwnd, byref(rc), 2)
+            if is_dark:
                 # Replace client edge with border
                 user32.SetWindowLongA(self.hwnd, GWL_EXSTYLE, user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE) & ~WS_EX_CLIENTEDGE)
                 user32.SetWindowLongA(self.hwnd, GWL_STYLE, user32.GetWindowLongW(self.hwnd, GWL_STYLE) | WS_BORDER)
-                self.force_redraw_window()
+                user32.InflateRect(byref(rc), -1, -1)
+            else:
+                # Replace border with client edge
+                user32.SetWindowLongA(self.hwnd, GWL_STYLE, user32.GetWindowLongW(self.hwnd, GWL_STYLE) & ~ WS_BORDER)
+                user32.SetWindowLongA(self.hwnd, GWL_EXSTYLE, user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE) | WS_EX_CLIENTEDGE)
+                user32.InflateRect(byref(rc), 1, 1)
+            self.set_window_pos(x=rc.left, y=rc.top, width=rc.right - rc.left, height=rc.bottom - rc.top, flags=SWP_NOZORDER | SWP_FRAMECHANGED)
 
+        if is_dark:
+            self.parent_window.register_message_callback(WM_CTLCOLORLISTBOX, self._on_WM_CTLCOLORLISTBOX)
             if self.has_border or self.has_client_edge:
                 self.register_message_callback(WM_NCPAINT, self._on_WM_NCPAINT)
 
         else:
             self.parent_window.unregister_message_callback(WM_CTLCOLORLISTBOX, self._on_WM_CTLCOLORLISTBOX)
-            if self.has_client_edge:
-                # Replace border with client edge
-                user32.SetWindowLongA(self.hwnd, GWL_STYLE, user32.GetWindowLongW(self.hwnd, GWL_STYLE) & ~ WS_BORDER)
-                user32.SetWindowLongA(self.hwnd, GWL_EXSTYLE, user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE) | WS_EX_CLIENTEDGE)
-                self.force_redraw_window()
-
             if self.has_border or self.has_client_edge:
                 self.unregister_message_callback(WM_NCPAINT, self._on_WM_NCPAINT)
 
-    # #######################################
-    #
-    # #######################################
-    def _on_WM_CTLCOLORLISTBOX(self, hwnd, wparam, lparam):
-        gdi32.SetTextColor(wparam, DARK_TEXT_COLOR)
-        gdi32.SetBkColor(wparam, LISTBOX_DARK_BG_COLOR)
-        return LISTBOX_DARK_BG_BRUSH
-
     ########################################
     #
+    ########################################
+    def _on_WM_CTLCOLORLISTBOX(self, hwnd, wparam, lparam):
+        gdi32.SetTextColor(wparam, LISTBOX_DARK_TEXT_COLOR)
+        gdi32.SetBkColor(wparam, LISTBOX_DARK_BG_COLOR)
+        gdi32.SetDCBrushColor(wparam, LISTBOX_DARK_BG_COLOR)
+        return gdi32.GetStockObject(DC_BRUSH)
+
+    ########################################
+    # Draws a custom border in dark mode
+    # (ListBox with DarkMode_Explorer theme only has border on focus)
     ########################################
     def _on_WM_NCPAINT(self, hwnd, wparam, lparam):
 
@@ -75,10 +77,11 @@ class ListBox(ListBox):
 
         hdc = user32.GetDC(hwnd)
 
-        # Client rect would omit scrollbars, so we have to use window rect
         rc = self.get_window_rect()
-        rc = RECT(-1, - 1, rc.right - rc.left - 1, rc.bottom - rc.top - 1)
-        user32.FrameRect(hdc, byref(rc), DARK_BORDER_BRUSH)
+        rc = RECT(-1, -1, rc.right - rc.left - 1, rc.bottom - rc.top - 1)
+
+        gdi32.SetDCBrushColor(hdc, LISTBOX_DARK_BORDER_COLOR)
+        user32.FrameRect(hdc, byref(rc), gdi32.GetStockObject(DC_BRUSH))
         user32.ReleaseDC(hwnd, hdc)
         return 0
 

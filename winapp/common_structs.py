@@ -28,11 +28,17 @@ class DRAWITEMSTRUCT(Structure):
         ("itemID", UINT),
         ("itemAction", UINT),
         ("itemState", UINT),
-
         ("hwndItem", HWND),
         ("hDC", HDC),
         ("rcItem", RECT),
         ("itemData", ULONG_PTR),
+    ]
+
+class LOGBRUSH(Structure):
+    _fields_ = [
+        ("lbStyle", UINT),
+        ("lbColor", COLORREF),
+        ("lbHatch", ULONG_PTR),
     ]
 
 class LOGFONTW(Structure):
@@ -74,6 +80,23 @@ class MINMAXINFO(Structure):
         ("ptMaxTrackSize", POINT),
     ]
 
+class WINDOWPOS(Structure):
+    _fields_ = [
+        ("hwnd", HWND),
+        ("hwndInsertAfter", HWND),
+        ("x", INT),
+        ("y", INT),
+        ("cx", INT),
+        ("cy", INT),
+        ("flags", UINT),
+    ]
+
+class NCCALCSIZE_PARAMS(Structure):
+    _fields_ = [
+        ("rgrc", RECT * 3),
+        ("lppos", POINTER(WINDOWPOS)),
+    ]
+
 class NMHDR(Structure):
     _pack_ = 8
     _fields_ = [
@@ -81,7 +104,6 @@ class NMHDR(Structure):
         ("idFrom", UINT_PTR),
         ("code", INT),
     ]
-#LPNMHDR = POINTER(NMHDR)
 
 class NMCUSTOMDRAW(Structure):
     _fields_ = [
@@ -93,7 +115,6 @@ class NMCUSTOMDRAW(Structure):
         ("uItemState", UINT),
         ("lItemlParam", LPARAM),
     ]
-#LPNMCUSTOMDRAW = POINTER(NMCUSTOMDRAW)
 
 class NMMOUSE(Structure):
     _fields_ = [

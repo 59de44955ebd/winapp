@@ -10,6 +10,13 @@ class TreeView(TreeView):
     ########################################
     #
     ########################################
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        uxtheme.SetWindowTheme(self.hwnd, 'Explorer', None)
+
+    ########################################
+    #
+    ########################################
     def destroy_window(self):
         if self.is_dark:
             self.parent_window.unregister_message_callback(WM_NOTIFY, self.on_WM_NOTIFY)
@@ -21,10 +28,9 @@ class TreeView(TreeView):
     def apply_theme(self, is_dark):
         super().apply_theme(is_dark)
 
-        # Dark scrollbar
         uxtheme.SetWindowTheme(self.hwnd, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
 
-        user32.SendMessageW(self.hwnd, TVM_SETBKCOLOR, 0, DARK_CONTROL_BG_COLOR if is_dark else 0xffffff)
+        self.send_message(TVM_SETBKCOLOR, 0, TREEVIEW_DARK_BG_COLOR if is_dark else 0xffffff)
 
         if self.hwnd_tooltips:
             uxtheme.SetWindowTheme(self.hwnd_tooltips, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
@@ -33,9 +39,6 @@ class TreeView(TreeView):
             self.parent_window.register_message_callback(WM_NOTIFY, self._on_WM_NOTIFY)
         else:
             self.parent_window.unregister_message_callback(WM_NOTIFY, self._on_WM_NOTIFY)
-
-        #user32.InvalidateRect(self.hwnd, None, TRUE)
-        self.redraw_window()
 
     ########################################
     #
@@ -51,22 +54,27 @@ class TreeView(TreeView):
                     return CDRF_NOTIFYITEMDRAW
 
                 elif nmcd.dwDrawStage == CDDS_ITEMPREPAINT:
-                    if nmcd.uItemState & CDIS_SELECTED or nmcd.uItemState & CDIS_FOCUS or user32.SendMessageW(self.hwnd, TVM_GETITEMSTATE, nmcd.dwItemSpec, TVIS_DROPHILITED) & TVIS_DROPHILITED:
-                        return CDRF_NOTIFYPOSTPAINT
-
                     nmtv = cast(lparam, POINTER(NMTVCUSTOMDRAW)).contents
-                    nmtv.clrText = DARK_TEXT_COLOR
-                    nmtv.clrTextBk = DARK_CONTROL_BG_COLOR
+                    nmtv.clrText = TREEVIEW_DARK_TEXT_COLOR
+                    nmtv.clrTextBk = TREEVIEW_DARK_BG_COLOR
+
+                    # Optional: change some colors
+                    if nmcd.uItemState & CDIS_SELECTED or nmcd.uItemState & CDIS_FOCUS or self.send_message(TVM_GETITEMSTATE, nmcd.dwItemSpec, TVIS_DROPHILITED) & TVIS_DROPHILITED:
+                        return CDRF_NOTIFYPOSTPAINT
 
                 elif nmcd.dwDrawStage == CDDS_ITEMPOSTPAINT:
                     rc = RECT(nmcd.dwItemSpec & 0xffffffff, nmcd.dwItemSpec >> 32, 0, 0)
-                    user32.SendMessageW(self.hwnd, TVM_GETITEMRECT, TRUE, byref(rc))
+                    self.send_message(TVM_GETITEMRECT, TRUE, byref(rc))
                     rc.left -= 2
                     rc.right += 2
 
-                    user32.FillRect(nmcd.hdc, byref(rc), HIGHLIGHT_BRUSH)
+                    gdi32.SetDCBrushColor(nmcd.hdc, TREEVIEW_DARK_SELECTION_BG_COLOR)
+                    user32.FillRect(nmcd.hdc, byref(rc), gdi32.GetStockObject(DC_BRUSH))
 
-                    gdi32.SetTextColor(nmcd.hdc, DARK_TEXT_COLOR if self.is_dark else 0x000000)
+                    gdi32.SetDCBrushColor(nmcd.hdc, TREEVIEW_DARK_SELECTION_BORDER_COLOR)
+                    user32.FrameRect(nmcd.hdc, byref(rc), gdi32.GetStockObject(DC_BRUSH))
+
+                    gdi32.SetTextColor(nmcd.hdc, TREEVIEW_DARK_TEXT_COLOR)
                     user32.DrawTextW(nmcd.hdc, self.get_item_text(nmcd.dwItemSpec), -1, rc, DT_SINGLELINE | DT_CENTER | DT_VCENTER)
 
                 return CDRF_DODEFAULT

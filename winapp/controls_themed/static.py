@@ -10,26 +10,18 @@ class Static(Static):
     ########################################
     #
     ########################################
-    def __init__(
-        self,
-        *args,
-        bg_color = 0xffffff,
-        bg_color_dark = DARK_BG_COLOR,
-        **kwargs
-    ):
-        self.bg_color = bg_color
-        self.bg_color_dark = bg_color_dark
-
+    def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        self.bg_color = get_bgcolor(user32.GetParent(self.hwnd))
 
     ########################################
     #
     ########################################
     def _on_WM_CTLCOLORSTATIC(self, hwnd, wparam, lparam):
         if lparam == self.hwnd:
-            gdi32.SetTextColor(wparam, DARK_TEXT_COLOR if self.is_dark else 0x000000)
-            gdi32.SetBkColor(wparam, self.bg_color_dark if self.is_dark else self.bg_color)
-            gdi32.SetDCBrushColor(wparam, self.bg_color_dark if self.is_dark else self.bg_color)
+            gdi32.SetTextColor(wparam, STATIC_DARK_TEXT_COLOR if self.is_dark else 0)
+            gdi32.SetBkColor(wparam, self.bg_color)
+            gdi32.SetDCBrushColor(wparam, self.bg_color)
             return gdi32.GetStockObject(DC_BRUSH)
 
     ########################################
@@ -37,7 +29,7 @@ class Static(Static):
     ########################################
     def apply_theme(self, is_dark):
         super().apply_theme(is_dark)
-        self.force_redraw_window()  # triggers WM_CTLCOLORSTATIC
+        self.bg_color = get_bgcolor(user32.GetParent(self.hwnd))
 
 
 if __name__ == '__main__':

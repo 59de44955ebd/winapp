@@ -48,9 +48,17 @@ if __name__ == '__main__':
     from winapp.mainwin import *
 
     main = MainWin(width=280, height=240, window_title='ComboBox')
-    combo = ComboBox(
+
+    combobox = ComboBox(
         main,
-        left=20, top=20, width=220, height=20,
+        style = WS_CHILD | WS_VISIBLE | CBS_DROPDOWNLIST | WS_VSCROLL,
+        left = 20, top = 20, width = 220, height = 20,
     )
+
+    for i in range(20):
+        combobox.send_message(CB_ADDSTRING, 0, f'Item {i + 1}')
+
+    combobox.send_message(CB_SETCURSEL, 0, 0)
+
     main.show()
     main.run()

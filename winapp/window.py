@@ -12,11 +12,8 @@ user32.ReleaseDC(None, hdc)
 
 H_FONT_SHELL = gdi32.CreateFontW(
     -11, 0, 0, 0, FW_DONTCARE, FALSE, FALSE, FALSE, ANSI_CHARSET, OUT_TT_PRECIS,
-    CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, 'MS Shell Dlg'
+    CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, 'Segoe UI'  # 'MS Shell Dlg'
 )
-
-HIGHLIGHT_COLOR = user32.GetSysColor(COLOR_HIGHLIGHT)
-HIGHLIGHT_BRUSH = gdi32.CreateSolidBrush(HIGHLIGHT_COLOR)
 
 # Macros
 def MAKELONG(wLow, wHigh):
@@ -43,6 +40,9 @@ def GET_X_LPARAM(l):
 def GET_Y_LPARAM(l):
     return SHORT((l >> 16) & 0xFFFF).value
 
+def RGB_SWAP(x):
+    return ((x << 16) & 0xFF0000) | (x & 0x00FF00) | ((x >> 16))
+
 ########################################
 #
 ########################################
@@ -58,11 +58,36 @@ def center_window(hwnd, hwnd_parent = None):
     y = (rc_parent.top + rc_parent.bottom - height) // 2
     user32.SetWindowPos(hwnd, 0, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE)
 
+########################################
+#
+########################################
+def get_bgcolor(hwnd):
+    h_brush_parent = user32.GetClassLongPtrW(hwnd, GCL_HBRBACKGROUND)
+    if h_brush_parent < 32:
+        return user32.GetSysColor(h_brush_parent - 1)
+    else:
+        lb = LOGBRUSH()
+        gdi32.GetObjectW(h_brush_parent, sizeof(lb), byref(lb))
+        return lb.lbColor
 
 ########################################
 #
 ########################################
-class Window(object):
+def get_dropped_items(hdrop):
+    dropped_items = []
+    cnt = shell32.DragQueryFileW(hdrop, 0xFFFFFFFF, None, 0)
+    for i in range(cnt):
+        file_buffer = create_unicode_buffer('', MAX_PATH)
+        shell32.DragQueryFileW(hdrop, i, file_buffer, MAX_PATH)
+        dropped_items.append(file_buffer[:].split('\0', 1)[0])
+    shell32.DragFinish(hdrop)
+    return dropped_items
+
+
+########################################
+#
+########################################
+class Window():
 
     ########################################
     #
@@ -101,12 +126,12 @@ class Window(object):
                 left, top, width, height,
                 parent_window.hwnd if parent_window else 0,
                 h_menu,
-                0,  # hInstance
-                0   # lpParam
+                None,   # hInstance
+                0       # lpParam
             )
 
         self.h_font = h_font
-        user32.SendMessageW(self.hwnd, WM_SETFONT, self.h_font, MAKELPARAM(1, 0))
+        self.send_message(WM_SETFONT, self.h_font, MAKELPARAM(1, 0))
 
     ########################################
     #
@@ -162,64 +187,115 @@ class Window(object):
         for child in self.children:
             child.apply_theme(is_dark)
 
+    ########################################
+    #
+    ########################################
     def get_window_text(self, nMaxCount=255):
         buf = create_unicode_buffer(nMaxCount)
         user32.GetWindowTextW(self.hwnd, buf, nMaxCount)
         return buf.value
 
+    ########################################
+    #
+    ########################################
     def set_window_text(self, txt):
         user32.SetWindowTextW(self.hwnd, txt)
 
+    ########################################
+    #
+    ########################################
     def set_stayontop(self, flag=True):
         user32.SetWindowPos(self.hwnd, HWND_TOPMOST if flag else HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE)
 
+    ########################################
+    #
+    ########################################
     def set_layered(self):
         user32.SetWindowLongPtrA(self.hwnd, GWL_EXSTYLE,
                 user32.GetWindowLongPtrA(self.hwnd, GWL_EXSTYLE) | WS_EX_LAYERED)
 
+    ########################################
+    #
+    ########################################
     def set_alpha(self, alpha):
         ''' only works if WS_EX_LAYERED was passed as ex_style to window_create'''
         user32.SetLayeredWindowAttributes(self.hwnd, 0, alpha, LWA_ALPHA)
-        user32.RedrawWindow(self.hwnd, 0, 0, RDW_ERASE | RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN)
+        self.redraw_window()
 
-    def resize_window(self, w, h):
-        user32.SetWindowPos(self.hwnd, 0, 0, 0, w, h, SWP_NOMOVE)
-
+    ########################################
+    #
+    ########################################
     def activate_window(self):
         user32.SetActiveWindow(self.hwnd)
 
+    ########################################
+    #
+    ########################################
     def show(self, cmd_show=SW_SHOW):
         user32.ShowWindow(self.hwnd, cmd_show)
         self.visible = int(cmd_show > 0)
 
+    ########################################
+    #
+    ########################################
     def enable_window(self, flag):
         user32.EnableWindow(self.hwnd, flag)
 
+    ########################################
+    #
+    ########################################
     def set_window_pos(self, x=0, y=0, width=0, height=0, hwnd_insert_after=0, flags=0):
         user32.SetWindowPos(self.hwnd, hwnd_insert_after, x, y, width, height, flags)
 
+    ########################################
+    #
+    ########################################
     def set_foreground_window(self):
         user32.SetForegroundWindow(self.hwnd)
 
+    ########################################
+    #
+    ########################################
     def hide_focus_rects(self):
-        user32.SendMessageW(self.hwnd, WM_CHANGEUISTATE, MAKELONG(UIS_SET, UISF_HIDEFOCUS), 0)
+        self.send_message(WM_CHANGEUISTATE, MAKELONG(UIS_SET, UISF_HIDEFOCUS), 0)
 
+    ########################################
+    #
+    ########################################
     def get_window_rect(self):
         rc = RECT()
         user32.GetWindowRect(self.hwnd, byref(rc))
         return rc
 
+    ########################################
+    #
+    ########################################
     def get_client_rect(self):
         rc = RECT()
         user32.GetClientRect(self.hwnd, byref(rc))
         return rc
 
+    ########################################
+    #
+    ########################################
+    def post_message(self, msg, wparam=0, lparam=0):
+        return user32.PostMessageW(self.hwnd, msg, wparam, lparam)
+
+    ########################################
+    #
+    ########################################
     def send_message(self, msg, wparam=0, lparam=0):
         return user32.SendMessageW(self.hwnd, msg, wparam, lparam)
 
+    ########################################
+    #
+    ########################################
     def set_focus(self):
         user32.SetFocus(self.hwnd)
 
+    ########################################
+    #
+    ########################################
     def set_font(self, font_name=None, font_size=8, font_weight=FW_DONTCARE, font_italic=FALSE, h_font=None):
         if h_font is None:
             if font_name:
@@ -228,12 +304,18 @@ class Window(object):
                         CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, font_name)
             else:
                 h_font = H_FONT_SHELL
-        user32.SendMessageW(self.hwnd, WM_SETFONT, h_font, MAKELPARAM(1, 0))
+        self.send_message(WM_SETFONT, h_font, MAKELPARAM(1, 0))
         self.h_font = h_font
 
+    ########################################
+    #
+    ########################################
     def set_parent(self, win=None):
         user32.SetParent(self.hwnd, win.hwnd if win else None)
 
+    ########################################
+    #
+    ########################################
     def get_children(self):
         children = []
         def _enum_child_func(hwnd, lparam):
@@ -242,51 +324,50 @@ class Window(object):
         user32.EnumChildWindows(self.hwnd, WNDENUMPROC(_enum_child_func), 0)
         return children
 
+    ########################################
+    #
+    ########################################
     def move_window(self, x, y, width, height, repaint=1):
         return user32.MoveWindow(self.hwnd, x, y, width, height, repaint)
 
+    ########################################
+    #
+    ########################################
+    def invalidate_rect(self, lprect = None, erase=TRUE):
+        user32.InvalidateRect(self.hwnd, lprect, erase)
+
+    ########################################
+    #
+    ########################################
     def update_window(self):
         user32.UpdateWindow(self.hwnd)
 
-    def redraw_window(self):
-        user32.RedrawWindow(self.hwnd, 0, 0, RDW_ERASE | RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN)
+    ########################################
+    #
+    ########################################
+    def redraw_window(self, flags = RDW_ERASE | RDW_INVALIDATE | RDW_FRAME | RDW_ALLCHILDREN):
+        user32.RedrawWindow(self.hwnd, None, None, flags)
 
-    def force_redraw_window(self):
-        user32.SetWindowPos(self.hwnd, 0, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED)
-
-    def get_dropped_items(self, hdrop):
-        dropped_items = []
-        cnt = shell32.DragQueryFileW(hdrop, 0xFFFFFFFF, None, 0)
-        for i in range(cnt):
-            file_buffer = create_unicode_buffer('', MAX_PATH)
-            shell32.DragQueryFileW(hdrop, i, file_buffer, MAX_PATH)
-            dropped_items.append(file_buffer[:].split('\0', 1)[0])
-        shell32.DragFinish(hdrop)
-        return dropped_items
-
-#    def center_window(self, hwnd_parent = None):
-#        if hwnd_parent is None:
-#            hwnd_parent = user32.GetDesktopWindow()
-#        rc_parent = RECT()
-#        user32.GetClientRect(hwnd_parent, byref(rc_parent))
-#        rc_window = RECT()
-#        user32.GetWindowRect(self.hwnd, byref(rc_window))
-#        width, height = rc_window.right - rc_window.left, rc_window.bottom - rc_window.top
-#        x = (rc_parent.right - width) // 2
-#        y = (rc_parent.bottom - height) // 2
-#        user32.SetWindowPos(self.hwnd, 0, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE)
-
+    ########################################
+    #
+    ########################################
     def connect(self, evt, func):
         if evt not in self.listeners:
             self.listeners[evt] = []
         self.listeners[evt].append(func)
 
+    ########################################
+    #
+    ########################################
     def disconnect(self, evt, func):
         if evt not in self.listeners:
             return
         if func in self.listeners[evt]:
             self.listeners[evt].remove(func)
 
+    ########################################
+    #
+    ########################################
     def emit(self, evt, *args):
         if evt not in self.listeners:
             return

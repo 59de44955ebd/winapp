@@ -1,5 +1,6 @@
 # https://learn.microsoft.com/en-us/windows/win32/controls/comboboxex-control-reference
 from winapp.window import *
+from winapp.controls.combobox import *
 
 class COMBOBOXEXITEMW(Structure):
     _fields_ = [
@@ -50,16 +51,27 @@ class ComboBoxEx(Window):
             h_font = h_font,
         )
 
-        self.hwnd_edit = user32.SendMessageW(self.hwnd, CBEM_GETEDITCONTROL, 0, 0)
+        self.hwnd_edit = self.send_message(CBEM_GETEDITCONTROL, 0, 0)
 
 
 if __name__ == '__main__':
     from winapp.mainwin import *
 
     main = MainWin(width=280, height=240, window_title='ComboBoxEx')
-    comboex = ComboBoxEx(
+
+    comboboxex = ComboBoxEx(
         main,
-        left=20, top=20, width=220, height=20,
+        style = WS_CHILD | WS_VISIBLE | CBS_DROPDOWN,
+        left = 20, top = 20, width = 220, height = 200,
     )
+
+    cbei = COMBOBOXEXITEMW()
+    cbei.mask = CBEIF_TEXT
+    for i in range(5):
+        cbei.pszText = f'Item {i + 1}'
+        comboboxex.send_message(CBEM_INSERTITEMW, 0, byref(cbei))
+
+    comboboxex.send_message(CB_SETCURSEL, 0, 0)
+
     main.show()
     main.run()

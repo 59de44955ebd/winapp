@@ -5,15 +5,6 @@ from winapp.window import *
 # Structs
 ########################################
 
-class ROW(Structure):
-    _fields_ = [
-        ("a",          UINT),
-        ("b",          UINT),
-        ("c",          UINT),
-        ("d",          UINT),
-        ("e",          UINT),
-    ]
-
 class LVITEMW(Structure):
     _fields_ = [
         ("mask",          UINT),
@@ -121,6 +112,13 @@ class LVBKIMAGEW(Structure):
         ("cchImageMax",     UINT),
         ("xOffsetPercent",  INT),
         ("yOffsetPercent",  INT),
+    ]
+
+class NMLVKEYDOWN(Structure):
+    _fields_ = [
+        ("hdr",     NMHDR),
+        ("wVKey",   WORD),
+        ("flags",   UINT),
     ]
 
 COMPAREPROC = WINFUNCTYPE(INT, LPARAM, LPARAM, LPARAM)
