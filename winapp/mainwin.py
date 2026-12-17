@@ -11,7 +11,7 @@ class MainWin(Window):
     ########################################
     def __init__(
         self,
-        window_title = 'WinApp',
+        window_text = 'WinApp',
         window_class = 'WinAppClass',
         left = None, top = None, width = 1024, height = 768,
         style = WS_OVERLAPPEDWINDOW,
@@ -84,7 +84,7 @@ class MainWin(Window):
             style = style,
             ex_style = ex_style,
             left = left, top = top, width = width, height = height,
-            window_title = window_title,
+            window_text = window_text,
             h_menu = h_menu,
         )
 
@@ -164,10 +164,10 @@ if __name__ == '__main__':
     user32.AppendMenuW(h_menu, MF_POPUP, hmenu_child, '&?')
     user32.AppendMenuW(hmenu_child, MF_STRING, 101, 'About')
 
-    main = MainWin(width=480, height=320, window_title='WinApp Demo', h_menu=h_menu)
+    main = MainWin(width=480, height=320, window_text='WinApp Demo', h_menu=h_menu)
     edit = Edit(main, style=WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_MULTILINE | ES_WANTRETURN)
     edit.set_font('Consolas', 12)
-    statusbar = StatusBar(main, window_title = '  Hello World!')
+    statusbar = StatusBar(main, window_text = '  Hello World!')
 
     def on_WM_COMMAND(hwnd, wparam, lparam):
         if wparam == 100:

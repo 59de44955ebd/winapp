@@ -34,11 +34,11 @@ class Static(Static):
 
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
-    main = MainWin(width=240, height=240, window_title='Static')
+    main = MainWin(width=240, height=240, window_text='Static')
     static = Static(
         main,
         left=20, top=20, width=180, height=20,
-        window_title='Hello World!',
+        window_text='Hello World!',
     )
     main.apply_theme(True)
     main.show()

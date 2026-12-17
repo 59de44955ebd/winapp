@@ -57,10 +57,10 @@ if __name__ == '__main__':
     user32.AppendMenuW(h_menu, MF_POPUP, hmenu_child, '&?')
     user32.AppendMenuW(hmenu_child, MF_STRING, 101, 'About')
 
-    main = MainWin(width=480, height=320, window_title='WinApp Demo', h_menu=h_menu)
+    main = MainWin(width=480, height=320, window_text='WinApp Demo', h_menu=h_menu)
     edit = Edit(main, style=WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_MULTILINE | ES_WANTRETURN)
     edit.set_font('Consolas', 12)
-    statusbar = StatusBar(main, window_title = '  Hello World!')
+    statusbar = StatusBar(main, window_text = '  Hello World!')
 
     def on_WM_COMMAND(hwnd, wparam, lparam):
         if wparam == 100:

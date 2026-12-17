@@ -66,7 +66,7 @@ class IpAddress(IpAddress):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=244, height=100, window_title='IpAddress')
+    main = MainWin(width=244, height=100, window_text='IpAddress')
 
     ipaddress = IpAddress(
         main,

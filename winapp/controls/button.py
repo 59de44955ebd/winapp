@@ -16,7 +16,7 @@ class Button(Window):
         style = WS_CHILD | WS_VISIBLE,
         ex_style = 0,
         left = 0, top = 0, width = 94, height = 23,
-        window_title = 'OK',
+        window_text = 'OK',
         wrap_hwnd = None,
     ):
         super().__init__(
@@ -25,7 +25,7 @@ class Button(Window):
             style = style,
             ex_style = ex_style,
             left = left, top = top, width = width, height = height,
-            window_title = window_title,
+            window_text = window_text,
             wrap_hwnd = wrap_hwnd
         )
 
@@ -33,7 +33,7 @@ class Button(Window):
 if __name__ == '__main__':
     from winapp.mainwin import *
 
-    main = MainWin(width=240, height=240, window_title='Button')
+    main = MainWin(width=240, height=240, window_text='Button')
     btn = Button(main, left=20, top=20)
     main.show()
     main.run()

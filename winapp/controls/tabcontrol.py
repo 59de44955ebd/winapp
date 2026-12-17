@@ -56,7 +56,7 @@ class TabControl(Window):
 if __name__ == '__main__':
     from winapp.mainwin import *
 
-    main = MainWin(width=280, height=240, window_title='TabControl')
+    main = MainWin(width=280, height=240, window_text='TabControl')
     tabcontrol = TabControl(main)
     tci = TCITEMW()
     tci.mask = TCIF_TEXT

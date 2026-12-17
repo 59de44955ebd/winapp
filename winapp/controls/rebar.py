@@ -43,7 +43,7 @@ class Rebar(Window):
         style = WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | RBBS_USECHEVRON, # | RBS_VARHEIGHT | CCS_NODIVIDER, # | RBS_BANDBORDERS,
         ex_style = WS_EX_TOOLWINDOW,
         left = 0, top = 0, width = 0, height = 0,
-        window_title = None,
+        window_text = None,
         wrap_hwnd = None,
     ):
         super().__init__(
@@ -52,7 +52,7 @@ class Rebar(Window):
             style = style,
             ex_style = ex_style,
             left = left, top = top, width = width, height = height,
-            window_title = window_title,
+            window_text = window_text,
             wrap_hwnd = wrap_hwnd,
         )
 
@@ -67,7 +67,7 @@ if __name__ == '__main__':
     from winapp.mainwin import *
     from winapp.controls.toolbar import *
 
-    main = MainWin(width=280, height=240, window_title='Rebar')
+    main = MainWin(width=280, height=240, window_text='Rebar')
 
     TOOLBAR_HEIGHT = 28
 

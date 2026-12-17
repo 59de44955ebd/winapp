@@ -82,10 +82,10 @@ class StatusBar(StatusBar):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=280, height=240, window_title='StatusBar')
+    main = MainWin(width=280, height=240, window_text='StatusBar')
     statusbar = StatusBar(
         main,
-        window_title='  Hello World!',
+        window_text='  Hello World!',
         parts = [0, 100],
         parts_right_aligned = True,
     )

@@ -69,7 +69,8 @@ class ListView(ListView):
 
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
-    main = MainWin(width=260, height=240, window_title='ListView')
+
+    main = MainWin(width=260, height=240, window_text='ListView')
     listview = ListView(
         main,
         style=WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | LVS_REPORT | LVS_SINGLESEL | LVS_EDITLABELS,
@@ -92,6 +93,6 @@ if __name__ == '__main__':
         lvi.pszText = f'Line {i + 1}'
         listview.send_message(LVM_INSERTITEMW, 0, byref(lvi))
 
-    main.apply_theme(True)
+#    main.apply_theme(True)
     main.show()
     main.run()

@@ -5049,7 +5049,7 @@ NM_TVSTATEIMAGECHANGING =(NM_FIRST-24)   # uses NMTVSTATEIMAGECHANGING struct, d
 ########################################
 # Animate
 ########################################
-WC_ANIMATE = 'SysAnimate32'
+WC_ANIMATION = 'SysAnimate32'
 
 ACM_OPEN                =(WM_USER+103)
 ACM_PLAY                =(WM_USER+101)
@@ -5289,7 +5289,7 @@ CBENF_DROPDOWN          =4
 ########################################
 # DateTimePick
 ########################################
-WC_DATETIMEPICK = 'SysDateTimePick32'
+WC_DATETIMEPICKER = 'SysDateTimePick32'
 
 DTS_UPDOWN          =0x0001 # use UPDOWN instead of MONTHCAL
 DTS_SHOWNONE        =0x0002 # allow a NONE selection
@@ -6178,7 +6178,7 @@ LVN_GETEMPTYMARKUP      =(LVN_FIRST-87)
 ########################################
 # MonthCal
 ########################################
-WC_MONTHCAL = 'SysMonthCal32'
+WC_MONTHCALENDAR = 'SysMonthCal32'
 
 MCM_FIRST = 0x1000
 MCM_SETCOLOR            =(MCM_FIRST + 10)
@@ -6310,7 +6310,7 @@ PGN_HOTITEMCHANGE   =(PGN_FIRST-3)
 ########################################
 # Progress
 ########################################
-WC_PROGRESS = 'msctls_progress32'
+WC_PROGRESSBAR = 'msctls_progress32'
 
 PBS_SMOOTH              =0x01
 PBS_VERTICAL            =0x04
@@ -6464,7 +6464,7 @@ RBBIM_CHEVRONSTATE    =0x00002000
 # RichEdit
 ########################################
 
-MSFTEDIT_CLASS = "RICHEDIT50W"
+WC_RICHEDIT = "RICHEDIT50W"
 
 # RichEdit messages
 

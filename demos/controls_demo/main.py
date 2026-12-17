@@ -67,6 +67,7 @@ H_IMAGELIST_PLANETS_SMALL = comctl32.ImageList_LoadImageW(
     LR_LOADTRANSPARENT | LR_CREATEDIBSECTION
 )
 
+
 ########################################
 #
 ########################################
@@ -90,11 +91,10 @@ class Container(Window):
             WC_CONTAINER,
             parent_window = parent_window,
             style = WS_CHILD | WS_VISIBLE | WS_BORDER,
-            ex_style = WS_EX_COMPOSITED,
             left = LISTBOX_WIDTH + 20, top = 10,
         )
 
-        # Optional candy: use border colors that match the listbox
+        # Optional: use border colors that match the listbox border colors
         self.register_message_callback(WM_NCPAINT, self._on_WM_NCPAINT)
 
     ########################################
@@ -135,7 +135,7 @@ class Main(MainWin):
         }
 
         super().__init__(
-            window_title = 'Controls Demo',
+            window_text = 'Controls Demo',
             width = 640, height = 480,
             h_accel = user32.LoadAcceleratorsW(HMOD_RESOURCES, MAKEINTRESOURCEW(1)),
             h_icon = user32.LoadIconW(HMOD_RESOURCES, LPCWSTR(1)),
@@ -177,6 +177,33 @@ class Main(MainWin):
             style = WS_CHILD | BS_PUSHBUTTON,
             left = x, top = y
         )
+        button.label = 'Button (PushButton)'
+        CONTROLS.append(button)
+
+        ########################################
+        # Button
+        ########################################
+        button = Button(
+            container,
+            style = WS_CHILD | BS_AUTOCHECKBOX,
+            left = x, top = y,
+            width = DEFAULT_WIDTH, height = 20,
+            window_text = 'Hello World!',
+        )
+        button.label = 'Button (CheckBox)'
+        CONTROLS.append(button)
+
+        ########################################
+        # Button
+        ########################################
+        button = Button(
+            container,
+            style = WS_CHILD | BS_GROUPBOX,
+            left = x, top = y,
+            width = DEFAULT_WIDTH, height = DEFAULT_WIDTH,
+            window_text = 'Hello World!',
+        )
+        button.label = 'Button (GroupBox)'
         CONTROLS.append(button)
 
         ########################################
@@ -242,7 +269,7 @@ class Main(MainWin):
             ex_style = WS_EX_CLIENTEDGE,
             left = x, top = y,
             width = DEFAULT_WIDTH, height = 20,
-            window_title = 'Hello World!',
+            window_text = 'Hello World!',
         )
         CONTROLS.append(edit)
 
@@ -321,6 +348,37 @@ class Main(MainWin):
             listview.send_message(LVM_INSERTITEMW, 0, byref(lvi))
 
         listview.show(SW_HIDE)
+        listview.label = 'ListView (Icons)'
+
+        CONTROLS.append(listview)
+
+        ########################################
+        # ListView
+        ########################################
+        listview = ListView(
+            container,
+            style=WS_CHILD | WS_BORDER | WS_VSCROLL | LVS_REPORT | LVS_SINGLESEL | LVS_EDITLABELS,
+            left = x, top = y,
+            width = DEFAULT_WIDTH, height = DEFAULT_WIDTH,
+        )
+
+        lvc = LVCOLUMNW()
+        lvc.mask = LVCF_TEXT | LVCF_WIDTH
+        lvc.pszText = 'Column 1'
+        lvc.cx = 100
+        listview.send_message(LVM_INSERTCOLUMNW, 0, byref(lvc))
+
+        lvc.pszText = 'Column 2'
+        listview.send_message(LVM_INSERTCOLUMNW, 1, byref(lvc))
+
+        lvi = LVITEMW()
+        lvi.mask = LVIF_TEXT
+        for i, name in enumerate(PLANETS):
+            lvi.iItem = i
+            lvi.pszText = name
+            listview.send_message(LVM_INSERTITEMW, 0, byref(lvi))
+
+        listview.label = 'ListView (Report)'
 
         CONTROLS.append(listview)
 
@@ -353,6 +411,7 @@ class Main(MainWin):
 
         toolbar_pager.send_message(TB_SETIMAGELIST, 0, H_IMAGELIST_PLANETS)
 
+        # Hide text
         #toolbar_pager.send_message(TB_SETMAXTEXTROWS, 0, 0)
 
         num_buttons = len(PLANETS)
@@ -474,7 +533,7 @@ class Main(MainWin):
             style = WS_CHILD,
             left = x, top = y,
             width = DEFAULT_WIDTH, height = 20,
-            window_title = 'Hello World!',
+            window_text = 'Hello World!',
         )
         CONTROLS.append(static)
 
@@ -483,7 +542,7 @@ class Main(MainWin):
         ########################################
         statusbar = StatusBar(
             self,
-            window_title = '  Hello World!'
+            window_text = '  Hello World!'
         )
 
         ########################################
@@ -494,7 +553,7 @@ class Main(MainWin):
             style = WS_CHILD | LWS_TRANSPARENT,
             left = x, top = y,
             width = 220, height = 20,
-            window_title = "For more information, <a href=\"https://www.microsoft.com/\">click here</a> or <a href=\"https://python.org/\">here</a>."
+            window_text = "For more information, <a href=\"https://www.microsoft.com/\">click here</a> or <a href=\"https://python.org/\">here</a>."
         )
         CONTROLS.append(syslink)
 
@@ -542,34 +601,6 @@ class Main(MainWin):
         toolbar.send_message(TB_ADDBUTTONS, num_buttons, tb_buttons)
 
         CONTROLS.append(toolbar)
-
-        ########################################
-        # Toolbar
-        ########################################
-#        toolbar_vert = Toolbar(
-#            container,
-#            style = WS_CHILD | TBSTYLE_TOOLTIPS | TBSTYLE_FLAT| CCS_VERT | CCS_NODIVIDER | CCS_NORESIZE,
-#            bitmap_size = (32, 32),
-#        )
-#
-#        toolbar_vert.send_message(TB_SETIMAGELIST, 0, H_IMAGELIST_PLANETS)
-#        toolbar_vert.send_message(TB_SETMAXTEXTROWS, 0, 0)
-#
-#        buttons = []
-#        styles = [BTNS_CHECKGROUP] * 3 + [BTNS_BUTTON] * 6
-#        for i, name in enumerate(PLANETS):
-#            buttons.append(TBBUTTON(i, i, name, fsStyle = styles[i], fsState = TBSTATE_ENABLED | TBSTATE_WRAP))
-#
-#        buttons.insert(3, TBBUTTON(fsStyle = BTNS_SEP, fsState = TBSTATE_WRAP))
-#        buttons.insert(7, TBBUTTON(fsStyle = BTNS_SEP, fsState = TBSTATE_WRAP))
-#
-#        num_buttons = len(buttons)
-#        tb_buttons = (TBBUTTON * num_buttons)(*buttons)
-#        toolbar_vert.send_message(TB_ADDBUTTONS, num_buttons, tb_buttons)
-#
-#        toolbar_vert.set_window_pos(width = 39, height = 800, flags = SWP_NOMOVE)
-#
-#        CONTROLS.append(toolbar_vert)
 
         ########################################
         # Trackbar
@@ -631,7 +662,7 @@ class Main(MainWin):
         CONTROLS.append(updown)
 
         for control in CONTROLS:
-            listbox_controls.send_message(LB_ADDSTRING, 0, control.__class__.__name__)
+            listbox_controls.send_message(LB_ADDSTRING, 0, getattr(control, 'label', control.__class__.__name__))
 
         listbox_controls.send_message(LB_SETCURSEL, 0, 0)
 

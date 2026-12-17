@@ -137,7 +137,7 @@ class Toolbar(Window):
         style = WS_CHILD | WS_VISIBLE | CCS_NODIVIDER,
         ex_style = 0,
         left = 0, top = 0, width = 0, height = 0,
-        window_title = None,
+        window_text = None,
         wrap_hwnd = None,
         h_font = H_FONT_SHELL,
     ):
@@ -147,13 +147,13 @@ class Toolbar(Window):
             style = style,
             ex_style = ex_style,
             left = left, top = top, width = width, height = height,
-            window_title = window_title,
+            window_text = window_text,
             wrap_hwnd = wrap_hwnd,
             h_font = h_font,
         )
 
-        if window_title:
-            user32.SetWindowTextW(self.hwnd, window_title)
+        if window_text:
+            user32.SetWindowTextW(self.hwnd, window_text)
 
         self.send_message(TB_BUTTONSTRUCTSIZE, sizeof(TBBUTTON), 0)
 
@@ -167,11 +167,11 @@ class Toolbar(Window):
 if __name__ == '__main__':
     from winapp.mainwin import *
 
-    main = MainWin(width=280, height=240, window_title='Toolbar')
+    main = MainWin(width=280, height=240, window_text='Toolbar')
     toolbar = Toolbar(
         main,
         style=WS_CHILD | WS_VISIBLE | TBSTYLE_TOOLTIPS,
-        window_title='Main',
+        window_text='Main',
     )
 
     h_imagelist = comctl32.ImageList_Create(16, 16, ILC_COLOR32, 0, 0)

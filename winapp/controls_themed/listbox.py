@@ -13,7 +13,8 @@ class ListBox(ListBox):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.has_border = 'style' in kwargs and kwargs['style'] & WS_BORDER
-        self.has_client_edge = 'ex_style' in kwargs and kwargs['ex_style'] & WS_EX_CLIENTEDGE
+#        self.has_client_edge = 'ex_style' in kwargs and kwargs['ex_style'] & WS_EX_CLIENTEDGE
+        self.has_client_edge = user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE) & WS_EX_CLIENTEDGE
 
     ########################################
     #
@@ -88,7 +89,7 @@ class ListBox(ListBox):
 
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
-    main = MainWin(width=240, height=240, window_title='ListBox')
+    main = MainWin(width=240, height=240, window_text='ListBox')
     listbox = ListBox(
         main,
         style = WS_CHILD | WS_VISIBLE | WS_VSCROLL,

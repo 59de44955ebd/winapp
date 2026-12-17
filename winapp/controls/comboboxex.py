@@ -39,16 +39,18 @@ class ComboBoxEx(Window):
         style = WS_CHILD | WS_VISIBLE,
         ex_style = 0,
         left = 0, top = 0, width = 0, height = 0,
-        window_title = None,
-        h_font = H_FONT_SHELL
+        window_text = None,
+        h_font = H_FONT_SHELL,
+        wrap_hwnd = None,
     ):
         super().__init__(
             WC_COMBOBOXEX,
             parent_window = parent_window,
             style = style,
             left = left, top = top, width = width, height = height,
-            window_title = window_title,
+            window_text = window_text,
             h_font = h_font,
+            wrap_hwnd = wrap_hwnd,
         )
 
         self.hwnd_edit = self.send_message(CBEM_GETEDITCONTROL, 0, 0)
@@ -57,7 +59,7 @@ class ComboBoxEx(Window):
 if __name__ == '__main__':
     from winapp.mainwin import *
 
-    main = MainWin(width=280, height=240, window_title='ComboBoxEx')
+    main = MainWin(width=280, height=240, window_text='ComboBoxEx')
 
     comboboxex = ComboBoxEx(
         main,

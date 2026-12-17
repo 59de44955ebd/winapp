@@ -18,9 +18,9 @@ if __name__ == '__main__':
     from winapp.mainwin_themed import *
     from winapp.controls_themed.button import *
 
-    main = MainWin(width=240, height=240, window_title='Tooltips')
+    main = MainWin(width=240, height=240, window_text='Tooltips')
 
-    btn = Button(main, left=20, top=20, width=120, window_title='Button with tooltip')
+    btn = Button(main, left=20, top=20, width=120, window_text='Button with tooltip')
 
     tooltips = Tooltips(main)
     ti = TOOLINFOW()

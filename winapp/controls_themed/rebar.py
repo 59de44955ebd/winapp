@@ -84,7 +84,7 @@ if __name__ == '__main__':
     from winapp.mainwin_themed import *
     from winapp.controls_themed.toolbar import *
 
-    main = MainWin(width=280, height=240, window_title='Rebar')
+    main = MainWin(width=280, height=240, window_text='Rebar')
 
     TOOLBAR_HEIGHT = 28
 

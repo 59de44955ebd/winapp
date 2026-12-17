@@ -42,7 +42,7 @@ class Tooltips(Window):
         style = WS_POPUP | TTS_ALWAYSTIP, #WS_POPUP | TTS_ALWAYSTIP, # | TTS_NOANIMATE | TTS_NOFADE, # | TTS_BALLOON,
         ex_style = WS_EX_TOPMOST,
         left = CW_USEDEFAULT, top = CW_USEDEFAULT, width = CW_USEDEFAULT, height = CW_USEDEFAULT,
-        window_title = None,
+        window_text = None,
         wrap_hwnd = None,
     ):
         super().__init__(
@@ -51,7 +51,7 @@ class Tooltips(Window):
             style = style,
             ex_style = ex_style,
             left = left, top = top, width = width, height = height,
-            window_title = window_title,
+            window_text = window_text,
             wrap_hwnd = wrap_hwnd,
         )
 
@@ -60,9 +60,9 @@ if __name__ == '__main__':
     from winapp.mainwin import *
     from winapp.controls.button import *
 
-    main = MainWin(width=240, height=240, window_title='Tooltips')
+    main = MainWin(width=240, height=240, window_text='Tooltips')
 
-    btn = Button(main, left=20, top=20, width=120, window_title='Button with tooltip')
+    btn = Button(main, left=20, top=20, width=120, window_text='Button with tooltip')
 
     tooltips = Tooltips(main)
     ti = TOOLINFOW()

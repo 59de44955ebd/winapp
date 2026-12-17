@@ -48,14 +48,14 @@ class SysLink(SysLink):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=360, height=110, window_title='SysLink')
+    main = MainWin(width=360, height=110, window_text='SysLink')
 
     syslink = SysLink(
         main,
         style=WS_BORDER | WS_CHILD | WS_VISIBLE | WS_TABSTOP,
         left=20, top=20,
         width=300, height=20,
-        window_title="For more information, <a href=\"https://www.microsoft.com\">click here</a> or <a id=\"INFO\">here</a>."
+        window_text="For more information, <a href=\"https://www.microsoft.com\">click here</a> or <a id=\"INFO\">here</a>."
     )
 
     main.apply_theme(True)

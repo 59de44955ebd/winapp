@@ -104,7 +104,7 @@ class HotKey(HotKey):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=244, height=100, window_title='HotKey')
+    main = MainWin(width=244, height=100, window_text='HotKey')
 
     hotkey = HotKey(
         main,

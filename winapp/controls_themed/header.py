@@ -70,7 +70,7 @@ class Header(Header):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=480, height=240, window_title='Header')
+    main = MainWin(width=480, height=240, window_text='Header')
 
     header = Header(
         main,

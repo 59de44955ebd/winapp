@@ -16,23 +16,23 @@ class ProgressBar(Window):
         style = WS_CHILD | WS_VISIBLE,
         ex_style = 0,
         left = 0, top = 0, width = 0, height = 0,
-        window_title = None,
+        window_text = None,
         wrap_hwnd = None
     ):
         super().__init__(
-            WC_PROGRESS,
+            WC_PROGRESSBAR,
             parent_window = parent_window,
             style = style,
             ex_style = ex_style,
             left = left, top = top, width = width, height = height,
-            window_title = window_title,
+            window_text = window_text,
             wrap_hwnd = wrap_hwnd
         )
 
 
 if __name__ == '__main__':
     from winapp.mainwin import *
-    main = MainWin(width=240, height=240, window_title='ProgressBar')
+    main = MainWin(width=240, height=240, window_text='ProgressBar')
     progress = ProgressBar(
         main,
         left=20, top=20, width=180, height=20,

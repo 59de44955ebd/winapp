@@ -13,7 +13,7 @@ class Trackbar(Window):
         style = WS_CHILD | WS_VISIBLE | TBS_HORZ | TBS_TOOLTIPS | TBS_NOTICKS,
         ex_style = 0,
         left = 0, top = 0, width = 0, height = 0,
-        window_title = None,
+        window_text = None,
         wrap_hwnd = None,
         range_min = 0,
         range_max = 100,
@@ -24,7 +24,7 @@ class Trackbar(Window):
             style = style,
             ex_style = ex_style,
             left = left, top = top, width = width, height = height,
-            window_title = window_title,
+            window_text = window_text,
             wrap_hwnd = wrap_hwnd,
         )
 
@@ -61,7 +61,7 @@ class Trackbar(Window):
 if __name__ == '__main__':
     from winapp.mainwin import *
 
-    main = MainWin(width=280, height=240, window_title='Trackbar')
+    main = MainWin(width=280, height=240, window_text='Trackbar')
     trackbar = Trackbar(
         main,
         left=20, top=20, width=220, height=20,

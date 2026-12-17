@@ -218,7 +218,7 @@ class Slider(Window):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width = 320, height = 320, window_title = 'Sliders')
+    main = MainWin(width = 320, height = 320, window_text = 'Sliders')
 
     slider = Slider(
         main,

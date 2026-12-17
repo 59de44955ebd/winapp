@@ -175,18 +175,18 @@ if __name__ == '__main__':
     from winapp.mainwin_themed import *
     from winapp.controls_themed.edit import *
 
-    main = MainWin(width = 480, height = 320, window_title = 'Splitter')
+    main = MainWin(width = 480, height = 320, window_text = 'Splitter')
 
     edit1 = Edit(
         main,
         style = WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_AUTOVSCROLL | ES_MULTILINE | ES_WANTRETURN,
-        window_title = 'Top'
+        window_text = 'Top'
     )
 
     edit2 = Edit(
         main,
         style = WS_CHILD | WS_VISIBLE | WS_VSCROLL | ES_AUTOVSCROLL | ES_MULTILINE | ES_WANTRETURN,
-        window_title = 'Bottom'
+        window_text = 'Bottom'
     )
 
     splitter = Splitter(main, style = WS_CHILD | WS_VISIBLE, is_vertical = True,  initial_pos = 130)

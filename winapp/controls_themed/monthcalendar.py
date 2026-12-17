@@ -67,7 +67,7 @@ class MonthCalendar(MonthCalendar):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=234, height=240, window_title='MonthCalendar')
+    main = MainWin(width=234, height=240, window_text='MonthCalendar')
 
     monthcal = MonthCalendar(
         main,

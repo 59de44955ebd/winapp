@@ -262,13 +262,13 @@ def show_font_dialog(
 ########################################
 # Classic MessageBox
 ########################################
-def show_message_box(parent_hwnd = None, text = '', window_title = '', utype = MB_ICONINFORMATION | MB_OK):
-    return user32.MessageBoxW(parent_hwnd, text, window_title, utype)
+def show_message_box(parent_hwnd = None, text = '', window_text = '', utype = MB_ICONINFORMATION | MB_OK):
+    return user32.MessageBoxW(parent_hwnd, text, window_text, utype)
 
 ########################################
 # Modern UWP MessageBox - if content contains \n\n, the text before is used as instruction
 ########################################
-def show_message_box_modern(parent_hwnd = None, text = '', window_title = '', common_buttons = TDCBF_OK_BUTTON, icon = TD_INFORMATION_ICON):
+def show_message_box_modern(parent_hwnd = None, text = '', window_text = '', common_buttons = TDCBF_OK_BUTTON, icon = TD_INFORMATION_ICON):
     parts = text.split('\n\n', 1)
     if len(parts) > 1:
         instruction, text = parts
@@ -278,7 +278,7 @@ def show_message_box_modern(parent_hwnd = None, text = '', window_title = '', co
     comctl32.TaskDialog(
         parent_hwnd,
         None,
-        window_title,
+        window_text,
         instruction,
         text,
         common_buttons,
@@ -423,7 +423,7 @@ def show_replace_dialog(parent_hwnd, dialog_proc = None, find_what = '', replace
 #    print(show_print_dialog())
 
 #    from winapp.mainwin import *
-#    main = MainWin(width=240, height=240, window_title='Find')
+#    main = MainWin(width=240, height=240, window_text='Find')
 #    main.show()
 #    show_find_dialog(main.hwnd, find_what = 'Hello')
 #    show_replace_dialog(main.hwnd, find_what = 'Hello', replace_with = 'World')

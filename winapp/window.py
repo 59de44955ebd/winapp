@@ -99,7 +99,7 @@ class Window():
         style = WS_CHILD | WS_VISIBLE,
         ex_style = 0,
         left = 0, top = 0, width = 0, height = 0,
-        window_title = None,
+        window_text = None,
         wrap_hwnd = None,
         h_menu = None,
         h_font = H_FONT_SHELL
@@ -121,7 +121,7 @@ class Window():
             self.hwnd = user32.CreateWindowExW(
                 ex_style,
                 window_class,
-                window_title,
+                window_text,
                 style,
                 left, top, width, height,
                 parent_window.hwnd if parent_window else 0,

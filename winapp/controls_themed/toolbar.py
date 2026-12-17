@@ -112,7 +112,7 @@ class Toolbar(Toolbar):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=280, height=240, window_title='Toolbar')
+    main = MainWin(width=280, height=240, window_text='Toolbar')
     toolbar = Toolbar(
         main,
         style=WS_CHILD | WS_VISIBLE | TBSTYLE_TOOLTIPS,

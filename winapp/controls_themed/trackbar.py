@@ -63,7 +63,7 @@ class Trackbar(Trackbar):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=280, height=240, window_title='Trackbar')
+    main = MainWin(width=280, height=240, window_text='Trackbar')
     trackbar = Trackbar(
         main,
         left=20, top=20, width=220, height=20,

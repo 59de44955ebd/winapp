@@ -83,7 +83,7 @@ class TreeView(TreeView):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=240, height=240, window_title='TreeView')
+    main = MainWin(width=240, height=240, window_text='TreeView')
     treeview = TreeView(
         main,
         style=WS_CHILD | WS_VISIBLE | WS_VSCROLL | TVS_HASBUTTONS | TVS_HASLINES | TVS_SHOWSELALWAYS,

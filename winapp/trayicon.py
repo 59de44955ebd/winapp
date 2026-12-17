@@ -107,7 +107,7 @@ if __name__ == '__main__':
     from winapp.mainwin import *
     from winapp.themes import *
 
-    main = MainWin(width=240, height=240, window_title='TrayIcon')
+    main = MainWin(width=240, height=240, window_text='TrayIcon')
     trayicon = TrayIcon(main, tooltip='TrayIcon Demo')
 
     # Show a dark tray menu if system uses dark mode (for start menu etc.).

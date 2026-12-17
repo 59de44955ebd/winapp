@@ -23,7 +23,7 @@ class UpDown(Window):
         style = WS_CHILD | WS_VISIBLE,
         ex_style = 0,
         left = 0, top = 0, width = 0, height = 0,
-        window_title = None,
+        window_text = None,
         wrap_hwnd = None,
     ):
 
@@ -33,7 +33,7 @@ class UpDown(Window):
             style = style,
             ex_style = ex_style,
             left = left, top = top, width = width, height = height,
-            window_title = window_title,
+            window_text = window_text,
             wrap_hwnd = wrap_hwnd,
         )
 
@@ -84,7 +84,7 @@ if __name__ == '__main__':
     from winapp.mainwin import *
     from winapp.controls.edit import *
 
-    main = MainWin(width=240, height=240, window_title='UpDown')
+    main = MainWin(width=240, height=240, window_text='UpDown')
 
     edit = Edit(
         main,

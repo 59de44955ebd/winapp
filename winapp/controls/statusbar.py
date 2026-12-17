@@ -15,7 +15,7 @@ class StatusBar(Window):
         parent_window,
         style = WS_CHILD | WS_VISIBLE,
         ex_style = 0,
-        window_title = None,
+        window_text = None,
         wrap_hwnd = None,
         parts = [],
         parts_right_aligned = False,
@@ -31,7 +31,7 @@ class StatusBar(Window):
             parent_window = parent_window,
             style = style,
             ex_style = ex_style,
-            window_title = window_title,
+            window_text = window_text,
             wrap_hwnd = wrap_hwnd,
             h_font = h_font
         )
@@ -126,10 +126,10 @@ class StatusBar(Window):
 if __name__ == '__main__':
     from winapp.mainwin import *
 
-    main = MainWin(width=280, height=240, window_title='StatusBar')
+    main = MainWin(width=280, height=240, window_text='StatusBar')
     statusbar = StatusBar(
         main,
-        window_title='  Hello World!',
+        window_text='  Hello World!',
         parts = [0, 100],
         parts_right_aligned = True,
     )

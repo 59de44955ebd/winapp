@@ -111,7 +111,7 @@ class ComboBoxEx(ComboBoxEx):
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=280, height=240, window_title='ComboBoxEx')
+    main = MainWin(width=280, height=240, window_text='ComboBoxEx')
 
     comboboxex = ComboBoxEx(
         main,

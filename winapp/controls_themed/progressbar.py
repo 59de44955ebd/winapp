@@ -29,7 +29,7 @@ class ProgressBar(ProgressBar):
 
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
-    main = MainWin(width=240, height=240, window_title='ProgressBar')
+    main = MainWin(width=240, height=240, window_text='ProgressBar')
     progress = ProgressBar(
         main,
         left=20, top=20, width=180, height=20,

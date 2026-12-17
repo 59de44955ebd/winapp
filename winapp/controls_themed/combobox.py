@@ -67,7 +67,7 @@ if __name__ == '__main__':
 
 #    COMBOBOX_DARK_TEXT_COLOR = 0x0000ff
 
-    main = MainWin(width=280, height=240, window_title='ComboBox')
+    main = MainWin(width=280, height=240, window_text='ComboBox')
 
     combobox = ComboBox(
         main,

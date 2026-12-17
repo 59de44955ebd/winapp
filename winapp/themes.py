@@ -347,7 +347,7 @@ DIALOG_FOOTER_HEIGHT = 42
 ########################################
 # Classic MessageBox, but themed
 ########################################
-def show_message_box_themed(parent_hwnd = None, text = '', window_title = '', utype = MB_ICONINFORMATION | MB_OK, is_dark = False):
+def show_message_box_themed(parent_hwnd = None, text = '', window_text = '', utype = MB_ICONINFORMATION | MB_OK, is_dark = False):
     if is_dark:
 
         ########################################
@@ -413,8 +413,8 @@ def show_message_box_themed(parent_hwnd = None, text = '', window_title = '', ut
 
         hook_proc = HOOKPROC(_hook_proc)
         ctx.hook = user32.SetWindowsHookExW(WH_CALLWNDPROCRET, hook_proc, 0, kernel32.GetCurrentThreadId())
-        res = user32.MessageBoxW(parent_hwnd, text, window_title, utype)
+        res = user32.MessageBoxW(parent_hwnd, text, window_text, utype)
         user32.UnhookWindowsHookEx(ctx.hook)
         return res
     else:
-        return user32.MessageBoxW(parent_hwnd, text, window_title, utype)
+        return user32.MessageBoxW(parent_hwnd, text, window_text, utype)
