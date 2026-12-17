@@ -12,8 +12,7 @@ class ListBox(ListBox):
     ########################################
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.has_border = 'style' in kwargs and kwargs['style'] & WS_BORDER
-#        self.has_client_edge = 'ex_style' in kwargs and kwargs['ex_style'] & WS_EX_CLIENTEDGE
+        self.has_border = user32.GetWindowLongW(self.hwnd, GWL_STYLE) & WS_BORDER
         self.has_client_edge = user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE) & WS_EX_CLIENTEDGE
 
     ########################################
@@ -33,19 +32,14 @@ class ListBox(ListBox):
         uxtheme.SetWindowTheme(self.hwnd, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
 
         if self.has_client_edge:
-            rc = self.get_window_rect()
-            user32.MapWindowPoints(None, self.parent_window.hwnd, byref(rc), 2)
             if is_dark:
                 # Replace client edge with border
                 user32.SetWindowLongA(self.hwnd, GWL_EXSTYLE, user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE) & ~WS_EX_CLIENTEDGE)
                 user32.SetWindowLongA(self.hwnd, GWL_STYLE, user32.GetWindowLongW(self.hwnd, GWL_STYLE) | WS_BORDER)
-                user32.InflateRect(byref(rc), -1, -1)
             else:
                 # Replace border with client edge
                 user32.SetWindowLongA(self.hwnd, GWL_STYLE, user32.GetWindowLongW(self.hwnd, GWL_STYLE) & ~ WS_BORDER)
                 user32.SetWindowLongA(self.hwnd, GWL_EXSTYLE, user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE) | WS_EX_CLIENTEDGE)
-                user32.InflateRect(byref(rc), 1, 1)
-            self.set_window_pos(x=rc.left, y=rc.top, width=rc.right - rc.left, height=rc.bottom - rc.top, flags=SWP_NOZORDER | SWP_FRAMECHANGED)
 
         if is_dark:
             self.parent_window.register_message_callback(WM_CTLCOLORLISTBOX, self._on_WM_CTLCOLORLISTBOX)
@@ -56,6 +50,8 @@ class ListBox(ListBox):
             self.parent_window.unregister_message_callback(WM_CTLCOLORLISTBOX, self._on_WM_CTLCOLORLISTBOX)
             if self.has_border or self.has_client_edge:
                 self.unregister_message_callback(WM_NCPAINT, self._on_WM_NCPAINT)
+
+        self.set_window_pos(flags=SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED)
 
     ########################################
     #
@@ -76,11 +72,9 @@ class ListBox(ListBox):
         # so first let it do its job
         self.old_proc(hwnd, WM_NCPAINT, wparam, lparam)
 
-        hdc = user32.GetDC(hwnd)
-
+        hdc = user32.GetWindowDC(hwnd)
         rc = self.get_window_rect()
-        rc = RECT(-1, -1, rc.right - rc.left - 1, rc.bottom - rc.top - 1)
-
+        user32.OffsetRect(byref(rc), -rc.left, -rc.top)
         gdi32.SetDCBrushColor(hdc, LISTBOX_DARK_BORDER_COLOR)
         user32.FrameRect(hdc, byref(rc), gdi32.GetStockObject(DC_BRUSH))
         user32.ReleaseDC(hwnd, hdc)

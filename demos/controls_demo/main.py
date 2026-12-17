@@ -102,9 +102,8 @@ class Container(Window):
     ########################################
     def _on_WM_NCPAINT(self, hwnd, wparam, lparam):
         hdc = user32.GetWindowDC(hwnd)
-        rc = self.get_client_rect()
-        rc.right += 2
-        rc.bottom += 2
+        rc = self.get_window_rect()
+        user32.OffsetRect(byref(rc), -rc.left, -rc.top)
         gdi32.SetDCBrushColor(hdc, LISTBOX_DARK_BORDER_COLOR if self.is_dark else 0x908782)
         user32.FrameRect(hdc, byref(rc), gdi32.GetStockObject(DC_BRUSH))
         user32.ReleaseDC(hwnd, hdc)
