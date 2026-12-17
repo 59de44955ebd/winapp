@@ -66,7 +66,7 @@ if __name__ == '__main__':
         if wparam == 100:
             main.quit()
         elif wparam == 101:
-            show_message_box(main.hwnd, 'A minimal WinApp Demo', 'About', is_dark=main.is_dark)
+            show_message_box_themed(main.hwnd, 'A minimal WinApp Demo', 'About', is_dark=main.is_dark)
 
     main.register_message_callback(WM_COMMAND, on_WM_COMMAND)
 

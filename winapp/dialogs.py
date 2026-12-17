@@ -262,7 +262,7 @@ def show_font_dialog(
 ########################################
 # Classic MessageBox
 ########################################
-def show_message_box(parent_hwnd = None, text = '', window_title = '', utype = MB_ICONINFORMATION | MB_OK, is_dark = False):
+def show_message_box(parent_hwnd = None, text = '', window_title = '', utype = MB_ICONINFORMATION | MB_OK):
     return user32.MessageBoxW(parent_hwnd, text, window_title, utype)
 
 ########################################
