@@ -367,8 +367,8 @@ class Main(MainWin):
         lvc.cx = 100
         listview.send_message(LVM_INSERTCOLUMNW, 0, byref(lvc))
 
-        lvc.pszText = 'Column 2'
-        listview.send_message(LVM_INSERTCOLUMNW, 1, byref(lvc))
+#        lvc.pszText = 'Column 2'
+#        listview.send_message(LVM_INSERTCOLUMNW, 1, byref(lvc))
 
         lvi = LVITEMW()
         lvi.mask = LVIF_TEXT
