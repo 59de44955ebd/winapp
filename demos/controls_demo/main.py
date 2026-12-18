@@ -134,7 +134,7 @@ class Main(MainWin):
         }
 
         super().__init__(
-            window_text = 'Controls Demo',
+            window_text = VER_PRODUCTNAME,
             width = 640, height = 480,
             h_accel = user32.LoadAcceleratorsW(HMOD_RESOURCES, MAKEINTRESOURCEW(1)),
             h_icon = user32.LoadIconW(HMOD_RESOURCES, LPCWSTR(1)),
@@ -774,9 +774,8 @@ class Main(MainWin):
         show_message_box_themed(
             self.hwnd,
             (
-                'Controls Demo\n\n'
-                'A simple WinApp demo.\n\n'
-                'Current Environment:\n'
+                f'{VER_PRODUCTNAME} v{VER_MAJORVERSION}.{VER_MINORVERSION}\n\n'
+                'A simple WinApp demo application.\n\n'
                 f'WinApp version: {__version__}\n'
                 f'Python version: {sys.version.split()[0]}\n'
                 f'Windows version: {platform.platform()}'

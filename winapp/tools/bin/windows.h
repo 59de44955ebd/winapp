@@ -1,5 +1,9 @@
 // NOT windows.h, only virtual key codes for accelerators
 
+// Makro for converting version numbers to strings
+#define _STR_INDIR(x) #x
+#define STR(x) _STR_INDIR(x)
+
 #define IDOK 1
 #define IDCANCEL 2
 

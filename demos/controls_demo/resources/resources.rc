@@ -11,9 +11,12 @@ IDB_PLANETS_SMALL BITMAP DISCARDABLE "planets-16.bmp"
 
 IDA1 AVI DISCARDABLE "animation.avi"
 
+//#define VER_VERSION_STRING STR(VER_MAJORVERSION) "." STR(VER_MINORVERSION) "." STR(VER_BUGFIXVERSION)
+#define	VER_VERSION_STRING STR(VER_MAJORVERSION) "." STR(VER_MINORVERSION)
+
 1 VERSIONINFO
-FILEVERSION 0,1,0,0
-PRODUCTVERSION 0,1,0,0
+FILEVERSION VER_MAJORVERSION, VER_MINORVERSION, VER_BUGFIXVERSION, VER_BUILDNUM
+PRODUCTVERSION VER_MAJORVERSION, VER_MINORVERSION, VER_BUGFIXVERSION, VER_BUILDNUM
 FILEOS 0x00040004
 FILETYPE 0x00000001
 BEGIN
@@ -21,13 +24,14 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "59de44955ebd\0"
-      VALUE "FileDescription", "Controls Demo\0"
-      VALUE "FileVersion", "0.1.0.0)\0"
-      VALUE "InternalName", "Controls Demo\0"
-      VALUE "OriginalFilename", "controls.exe\0"
-      VALUE "ProductName", "Controls Demo\0"
-      VALUE "ProductVersion", "0,1,0,0\0"
+      VALUE "CompanyName", VER_COMPANY "\0"
+      VALUE "FileDescription", VER_FILEDESCRIPTION "\0"
+      VALUE "FileVersion", VER_VERSION_STRING "\0"
+      VALUE "InternalName", VER_INTERNALNAME "\0"
+      VALUE "LegalCopyright", VER_COPYRIGHT "\0"
+      VALUE "OriginalFilename", VER_ORIGINALFILENAME "\0"
+      VALUE "ProductName", VER_PRODUCTNAME "\0"
+      VALUE "ProductVersion", VER_VERSION_STRING "\0"
     END
   END
   BLOCK "VarFileInfo"
@@ -35,4 +39,3 @@ BEGIN
     VALUE "Translation", 0x0409, 0x04B0
   END
 END
-

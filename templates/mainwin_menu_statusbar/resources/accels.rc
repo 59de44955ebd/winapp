@@ -1,0 +1,8 @@
+#include "windows.h"
+#include "resources.h"
+
+1 ACCELERATORS
+{
+  VK_F1,  IDM_ABOUT, NOINVERT, VIRTKEY
+}
+

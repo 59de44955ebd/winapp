@@ -1,6 +1,5 @@
-/build/
-/demos/build/
-/demos/dist/
+build/
+dist/
 /releases/
 /stuff/
 *.spec

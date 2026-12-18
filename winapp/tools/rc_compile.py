@@ -21,8 +21,10 @@ if __name__ == '__main__':
         lines_py = []
         for line in lines:
             if line.startswith('#define '):
-                parts = line[8:].strip().split(' ')
+
+                parts = line[8:].strip().split(' ', 1)
                 lines_py.append(parts[0] + ' = ' + parts[1])
+
         with open(os.path.join(out_dir, 'resources.py'), 'w') as f:
             f.write('\n'.join(lines_py))
 

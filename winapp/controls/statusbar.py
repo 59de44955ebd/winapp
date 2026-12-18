@@ -26,6 +26,9 @@ class StatusBar(Window):
         num_parts = len(parts) if parts else 1
         self.parts_right_aligned = False if num_parts < 2 else parts_right_aligned
 
+        if window_text:
+            window_text = '  ' + window_text
+
         super().__init__(
             WC_STATUSBAR,
             parent_window = parent_window,
