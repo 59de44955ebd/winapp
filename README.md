@@ -99,7 +99,9 @@ main = MainDlg(HMOD_RESOURCES, dialog_id = 1)
 main.run()
 ```
 
-The [templates folder](templates/) contains a more advanced [example](templates/dialog_app/).
+The [templates folder](templates/) contains a more advanced [example](templates/dialog_app/), here a screenshot of it:
+
+![](screenshots/dialog_app.png)
 
 A nice little tool for creating and editing such UI dialogs - as well as dealing with `.rc` files in general - is `ResEd`. It's portable, [open source](https://sourceforge.net/p/fbedit/code/HEAD/tree/ResEd22/), written in Assembler and part of the [FbEdit](https://sourceforge.net/projects/fbedit/) project. It's way easier and faster to use than Visual Studio or similar.
 
