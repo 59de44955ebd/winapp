@@ -248,7 +248,7 @@ def reg_should_use_dark_mode(use_system = False):
 ########################################
 #
 ########################################
-def _on_WM_UAHDRAWMENU(hwnd, wparam, lparam):
+def on_WM_UAHDRAWMENU(hwnd, wparam, lparam):
     udm = cast(lparam, POINTER(UAHMENU)).contents
     mbi = MENUBARINFO()
     user32.GetMenuBarInfo(hwnd, OBJID_MENU, 0, byref(mbi))
@@ -262,7 +262,7 @@ def _on_WM_UAHDRAWMENU(hwnd, wparam, lparam):
 ########################################
 #
 ########################################
-def _on_WM_UAHDRAWMENUITEM(hwnd, wparam, lparam):
+def on_WM_UAHDRAWMENUITEM(hwnd, wparam, lparam):
     udmi = cast(lparam, POINTER(UAHDRAWMENUITEM)).contents
     mii = MENUITEMINFOW()
     mii.fMask = MIIM_STRING
@@ -332,13 +332,13 @@ def _on_WM_NCACTIVATE(hwnd, wparam, lparam):
 ########################################
 def theme_menubar(window, is_dark):
     if is_dark:
-        window.register_message_callback(WM_UAHDRAWMENU, _on_WM_UAHDRAWMENU)
-        window.register_message_callback(WM_UAHDRAWMENUITEM, _on_WM_UAHDRAWMENUITEM)
+        window.register_message_callback(WM_UAHDRAWMENU, on_WM_UAHDRAWMENU)
+        window.register_message_callback(WM_UAHDRAWMENUITEM, on_WM_UAHDRAWMENUITEM)
         window.register_message_callback(WM_NCPAINT, _on_WM_NCPAINT)
         window.register_message_callback(WM_NCACTIVATE, _on_WM_NCACTIVATE)
     else:
-        window.unregister_message_callback(WM_UAHDRAWMENU, _on_WM_UAHDRAWMENU)
-        window.unregister_message_callback(WM_UAHDRAWMENUITEM, _on_WM_UAHDRAWMENUITEM)
+        window.unregister_message_callback(WM_UAHDRAWMENU, on_WM_UAHDRAWMENU)
+        window.unregister_message_callback(WM_UAHDRAWMENUITEM, on_WM_UAHDRAWMENUITEM)
         window.unregister_message_callback(WM_NCPAINT, _on_WM_NCPAINT)
         window.unregister_message_callback(WM_NCACTIVATE, _on_WM_NCACTIVATE)
 

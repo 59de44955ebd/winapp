@@ -79,6 +79,34 @@ main.show()
 main.run()
 ```
 
+## Dialog Apps
+
+An alternative to apps based on `MainWin` and a programmatically created GUI are apps where the main window is a preconfigured dialog that is loaded as resource at runtime (similar to using `.ui` files for the main window in Qt).
+
+This can be done with wrapper class `MainDlg`. Here a minimal example:
+```python
+import os
+import sys
+
+from winapp.maindlg import *
+
+if getattr(sys, 'frozen', False):
+    HMOD_RESOURCES = kernel32.GetModuleHandleW(None)
+else:
+    HMOD_RESOURCES = kernel32.LoadLibraryW(os.path.join(os.path.dirname(__file__), 'resources.dll'))
+
+main = MainDlg(HMOD_RESOURCES, dialog_id = 1)
+main.run()
+```
+
+The [templates folder](templates/) contains a more advanced [example](templates/dialog_app/).
+
+A nice little tool for creating and editing such UI dialogs - as well as dealing with `.rc` files in general - is `ResEd`. It's portable, [open source](https://sourceforge.net/p/fbedit/code/HEAD/tree/ResEd22/), written in Assembler and part of the [FbEdit](https://sourceforge.net/projects/fbedit/) project. It's way easier and faster to use than Visual Studio or similar.
+
+![](screenshots/resed.png)
+
+A copy of ResEd can be found in the [utilities folder](/utilities/ResEd).
+
 ## Controls
 
 Python [wrapper classes](winapp/controls/) are provided for the following 26 native [Windows controls](https://learn.microsoft.com/en-us/windows/win32/controls/window-controls):

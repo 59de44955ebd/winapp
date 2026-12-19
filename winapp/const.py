@@ -8041,3 +8041,53 @@ IDC_FIND_DIRECTION = 1072
 IDC_FIND_UP = 1056
 IDC_FIND_DOWN = 1057
 IDC_FIND_EDIT = 1152
+
+HINST_COMMCTRL          =-1
+IDB_STD_SMALL_COLOR     =0
+IDB_STD_LARGE_COLOR     =1
+IDB_VIEW_SMALL_COLOR    =4
+IDB_VIEW_LARGE_COLOR    =5
+IDB_HIST_SMALL_COLOR    =8
+IDB_HIST_LARGE_COLOR    =9
+IDB_HIST_NORMAL         =12
+IDB_HIST_HOT            =13
+IDB_HIST_DISABLED       =14
+IDB_HIST_PRESSED        =15
+
+# icon indexes for standard bitmap
+STD_CUT                 =0
+STD_COPY                =1
+STD_PASTE               =2
+STD_UNDO                =3
+STD_REDOW               =4
+STD_DELETE              =5
+STD_FILENEW             =6
+STD_FILEOPEN            =7
+STD_FILESAVE            =8
+STD_PRINTPRE            =9
+STD_PROPERTIES          =10
+STD_HELP                =11
+STD_FIND                =12
+STD_REPLACE             =13
+STD_PRINT               =14
+
+# icon indexes for standard view bitmap
+VIEW_LARGEICONS         =0
+VIEW_SMALLICONS         =1
+VIEW_LIST               =2
+VIEW_DETAILS            =3
+VIEW_SORTNAME           =4
+VIEW_SORTSIZE           =5
+VIEW_SORTDATE           =6
+VIEW_SORTTYPE           =7
+VIEW_PARENTFOLDER       =8
+VIEW_NETCONNECT         =9
+VIEW_NETDISCONNECT      =10
+VIEW_NEWFOLDER          =11
+VIEW_VIEWMENU           =12
+
+HIST_BACK               =0
+HIST_FORWARD            =1
+HIST_FAVORITES          =2
+HIST_ADDTOFAVORITES     =3
+HIST_VIEWTREE           =4

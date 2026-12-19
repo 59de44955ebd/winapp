@@ -14,16 +14,16 @@ if __name__ == '__main__':
 
     dll_file = os.path.join(out_dir, os.path.splitext(os.path.basename(rc_file))[0] + '.dll')
 
-    h_file = os.path.join(rc_dir, 'resources.h')
-    if os.path.isfile(h_file):
-        with open(h_file, 'r') as f:
-            lines = f.read().split('\n')
+    include_files = [f for f in os.listdir(rc_dir) if f.lower().endswith('.h')]
+    if include_files:
         lines_py = []
-        for line in lines:
-            if line.startswith('#define '):
-
-                parts = line[8:].strip().split(' ', 1)
-                lines_py.append(parts[0] + ' = ' + parts[1])
+        for filename in include_files:
+            with open(os.path.join(rc_dir, filename), 'r') as f:
+                lines = f.read().split('\n')
+            for line in lines:
+                if line.startswith('#define '):
+                    parts = line[8:].strip().split(' ', 1)
+                    lines_py.append(parts[0] + ' = ' + parts[1])
 
         with open(os.path.join(out_dir, 'resources.py'), 'w') as f:
             f.write('\n'.join(lines_py))

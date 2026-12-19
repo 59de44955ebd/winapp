@@ -282,6 +282,7 @@ user32.GetClassLongPtrW.argtypes = (HWND, INT)
 user32.GetClassLongPtrW.restype = ULONG_PTR
 user32.GetClientRect.argtypes = (HWND, LPRECT)
 user32.GetClipboardData.restype = HANDLE
+user32.GetDlgCtrlID.argtypes = (HWND,)
 user32.GetCursorPos.argtypes = (LPPOINT,)
 user32.GetDC.argtypes = (HWND,)
 user32.GetDC.restype = HDC
@@ -358,6 +359,7 @@ user32.RegisterWindowMessageW.argtypes = (LPCWSTR,)
 user32.RegisterWindowMessageW.restype = UINT
 user32.ReleaseDC.argtypes = (HWND, HANDLE)
 user32.SendDlgItemMessageW.argtypes = (HWND, INT, UINT, LPVOID, LPVOID)
+user32.SendDlgItemMessageW.restype = LONG_PTR
 # LPVOID to allow to send pointers
 user32.SendMessageW.argtypes = (HWND, UINT, LPVOID, LPVOID)
 user32.SendMessageW.restype = LONG_PTR

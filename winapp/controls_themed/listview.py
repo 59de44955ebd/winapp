@@ -32,11 +32,27 @@ class ListView(ListView):
     #
     ########################################
     def apply_theme(self, is_dark):
-        uxtheme.SetWindowTheme(self.hwnd, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
-
+        uxtheme.SetWindowTheme(self.hwnd,'DarkMode_Explorer' if is_dark else 'Explorer', None)
         hwnd_header = self.send_message(LVM_GETHEADER, 0, 0)
         if hwnd_header:
-            uxtheme.SetWindowTheme(hwnd_header, 'DarkMode_ItemsView' if is_dark else 'Explorer', None)
+#            uxtheme.SetWindowTheme(hwnd_header, 'DarkMode_ItemsView' if is_dark else 'Explorer', None)
+#            uxtheme.SetWindowTheme(hwnd_header, '', '')
+            uxtheme.SetWindowTheme(hwnd_header, 'DarkMode_ItemsView', 'Header')
+            user32.SetWindowLongW(hwnd_header, GWL_STYLE, user32.GetWindowLongW(hwnd_header, GWL_STYLE) | HDS_FLAT)
+
+#            def _on_WM_ERASEBKGND(hwnd, wparam, lparam):
+#                rc = RECT()
+#                print('YO')
+#                user32.GetClientRect(hwnd, byref(rc))
+#                user32.FillRect(wparam, byref(rc), DARK_BG_BRUSH)
+#                return 1
+#
+#    #        self.register_message_callback(WM_ERASEBKGND, _on_WM_ERASEBKGND)
+#
+#            win = Window(wrap_hwnd = hwnd_header)
+#            win.register_message_callback(WM_ERASEBKGND, _on_WM_ERASEBKGND)
+
+
             if is_dark:
                 self.register_message_callback(WM_NOTIFY, self._on_WM_NOTIFY_HEADER)
             else:
@@ -59,23 +75,36 @@ class ListView(ListView):
         msg = nmhdr.code
         if msg == NM_CUSTOMDRAW:
             nmcd = cast(lparam, POINTER(NMCUSTOMDRAW)).contents
+
             if nmcd.dwDrawStage == CDDS_PREPAINT:
-                return CDRF_NOTIFYITEMDRAW
+                return CDRF_NOTIFYITEMDRAW | CDRF_NOTIFYPOSTPAINT | CDRF_NOTIFYPOSTERASE
+
             elif nmcd.dwDrawStage == CDDS_ITEMPREPAINT:
                 gdi32.SetTextColor(nmcd.hdc, LISTVIEW_DARK_TEXT_COLOR)
-                return CDRF_NEWFONT
+
+                nmcd.rc.left = nmcd.rc.right - 10
+                user32.FillRect(nmcd.hdc, byref(nmcd.rc), DARK_CONTROL_BG_BRUSH)
+
+                return CDRF_NEWFONT #| CDRF_SKIPPOSTPAINT
+
+            else:
+                print(nmcd.dwDrawStage)
+                print(nmcd.rc.right)
+
             return CDRF_DODEFAULT
 
 
 if __name__ == '__main__':
     from winapp.mainwin_themed import *
 
-    main = MainWin(width=260, height=240, window_text='ListView')
+    main = MainWin(width = 260, height = 240, window_text = 'ListView')
     listview = ListView(
         main,
-        style=WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | LVS_REPORT | LVS_SINGLESEL | LVS_EDITLABELS,
-        left=20, top=20, width=180, height=160,
+        style = WS_CHILD | WS_VISIBLE | WS_BORDER | WS_VSCROLL | LVS_REPORT | LVS_SINGLESEL,# | LVS_EDITLABELS,
+        left = 20, top = 20, width = 180, height = 160,
     )
+
+    listview.send_message(LVM_SETEXTENDEDLISTVIEWSTYLE, LVS_EX_DOUBLEBUFFER, LVS_EX_DOUBLEBUFFER)
 
     lvc = LVCOLUMNW()
     lvc.mask = LVCF_TEXT | LVCF_WIDTH
@@ -93,6 +122,6 @@ if __name__ == '__main__':
         lvi.pszText = f'Line {i + 1}'
         listview.send_message(LVM_INSERTITEMW, 0, byref(lvi))
 
-#    main.apply_theme(True)
+    main.apply_theme(True)
     main.show()
     main.run()

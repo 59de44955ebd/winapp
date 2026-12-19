@@ -31,8 +31,6 @@ from winapp.controls_themed.trackbar import *
 from winapp.controls_themed.treeview import *
 from winapp.controls_themed.updown import *
 
-from winapp.dialogs import show_message_box
-
 from resources import *
 
 DEFAULT_WIDTH = 150
@@ -751,6 +749,17 @@ class Main(MainWin):
 
         container.register_message_callback(WM_NOTIFY, on_WM_NOTIFY)
 
+        ########################################
+        # Switch between light/dark mode at runtime if the user
+        # changes the active theme in the system settings.
+        ########################################
+        def on_WM_SETTINGCHANGE(hwnd, wparam, lparam):
+            if lparam and cast(lparam, LPCWSTR).value == 'ImmersiveColorSet':
+                if reg_should_use_dark_mode() != self.is_dark:
+                    self.toggle_dark()
+
+        self.register_message_callback(WM_SETTINGCHANGE, on_WM_SETTINGCHANGE)
+
         if reg_should_use_dark_mode():
             self.toggle_dark()
 
@@ -763,7 +772,7 @@ class Main(MainWin):
     ########################################
     def toggle_dark(self):
         is_dark = not self.is_dark
-        user32.CheckMenuItem(self.h_menu, 101, MF_BYCOMMAND | (MF_CHECKED if is_dark else MF_UNCHECKED))
+        user32.CheckMenuItem(self.h_menu, IDM_DARK, MF_BYCOMMAND | (MF_CHECKED if is_dark else MF_UNCHECKED))
         self.apply_theme(is_dark)
 
     ########################################

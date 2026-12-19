@@ -12,7 +12,7 @@ class Edit(Edit):
     ########################################
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.has_client_edge = 'ex_style' in kwargs and kwargs['ex_style'] & WS_EX_CLIENTEDGE
+        self.has_client_edge = user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE) & WS_EX_CLIENTEDGE
 
     ########################################
     #
