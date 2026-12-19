@@ -1,0 +1,1 @@
+Running 'ResEd_setup.reg' will register the two .chm help files as well as a 'Compile DLL' command in menu 'Tools' (based on 'compile_dll.cmd' in the included 'bin' directory) with ResEd. This happens in user space (HKEY_CURRENT_USER\Software\ResEd1000), so no elevation needed.
