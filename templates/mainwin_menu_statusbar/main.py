@@ -29,11 +29,11 @@ class Main(MainWin):
             h_menu = user32.LoadMenuW(HMOD_RESOURCES, LPCWSTR(1)),
         )
 
-        statusbar = StatusBar(self, window_text = 'Hello World!')
+        self.statusbar = StatusBar(self, window_text = 'Hello World!')
 
         # Update status bar width if window is resized
         def on_WM_SIZE(hwnd, wparam, lparam):
-            statusbar.update_size()
+            self.statusbar.update_size()
 
         self.register_message_callback(WM_SIZE, on_WM_SIZE)
 

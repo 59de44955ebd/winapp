@@ -4,3 +4,5 @@
 #include "accels.rc"
 #include "menu.rc"
 #include "version.rc"
+
+1 ICON DISCARDABLE "app.ico"
