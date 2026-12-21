@@ -1,6 +1,6 @@
 #define VER_PRODUCTNAME "MyApp"
 #define VER_ORIGINALFILENAME "MyApp.exe"
-#define VER_COMPANY "Jane Doe"
+#define VER_COMPANY "59de44955ebd"
 #define VER_FILEDESCRIPTION "Demo application"
 #define VER_INTERNALNAME "MyApp"
 #define VER_COPYRIGHT "Copyleft 2026 by 59de44955ebd"

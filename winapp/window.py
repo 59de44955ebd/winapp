@@ -12,7 +12,7 @@ user32.ReleaseDC(None, hdc)
 
 H_FONT_SHELL = gdi32.CreateFontW(
     -11, 0, 0, 0, FW_DONTCARE, FALSE, FALSE, FALSE, ANSI_CHARSET, OUT_TT_PRECIS,
-    CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, 'Segoe UI'  # 'MS Shell Dlg'
+    CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, 'Segoe UI'
 )
 
 # Macros
@@ -300,7 +300,7 @@ class Window():
         if h_font is None:
             if font_name:
                 cHeight = -kernel32.MulDiv(font_size, DPI_Y, 72)
-                h_font = gdi32.CreateFontW(cHeight, 0, 0, 0, font_weight, font_italic, FALSE, FALSE, ANSI_CHARSET, OUT_TT_PRECIS,
+                h_font = gdi32.CreateFontW(cHeight, 0, 0, 0, font_weight, int(font_italic), FALSE, FALSE, ANSI_CHARSET, OUT_TT_PRECIS,
                         CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, font_name)
             else:
                 h_font = H_FONT_SHELL

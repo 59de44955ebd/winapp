@@ -123,7 +123,7 @@ class MainWin(Window):
     ########################################
     def unregister_message_callback(self, msg, callback=None):
         if msg in self._message_map:
-            if callback is None:  # was: == True
+            if callback is None:
                 del self._message_map[msg]
             elif callback in self._message_map[msg]:
                 self._message_map[msg].remove(callback)
@@ -138,7 +138,7 @@ class MainWin(Window):
         while user32.GetMessageW(byref(msg), None, 0, 0):
             if self.h_accel and user32.TranslateAcceleratorW(self.hwnd, self.h_accel, byref(msg)):
                 continue
-            elif user32.IsDialogMessage(self.hwnd, byref(msg)):
+            elif user32.IsDialogMessage(user32.GetForegroundWindow(), byref(msg)):
                 continue
             user32.TranslateMessage(byref(msg))
             user32.DispatchMessageW(byref(msg))

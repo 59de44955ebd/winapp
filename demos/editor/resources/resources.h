@@ -1,0 +1,43 @@
+#define IDM_NEW 100
+#define IDM_OPEN 101
+#define IDM_SAVE 102
+#define IDM_SAVE_AS 103
+#define IDM_PAGE_SETUP 104
+#define IDM_PRINT 105
+#define IDM_EXIT 199
+
+#define IDM_UNDO 200
+#define IDM_CUT 201
+#define IDM_COPY 202
+#define IDM_PASTE 203
+#define IDM_DELETE 204
+#define IDM_FIND 205
+#define IDM_FIND_NEXT 206
+#define IDM_FIND_PREVIOUS 207
+#define IDM_REPLACE 208
+#define IDM_SELECT_ALL 209
+
+#define IDM_WORD_WRAP 300
+#define IDM_FONT 301
+
+#define IDM_ZOOM_IN 400
+#define IDM_ZOOM_OUT 401
+#define IDM_ZOOM_RESET 402
+#define IDM_STATUSBAR 403
+#define IDM_THEME_AUTO 404
+#define IDM_THEME_DARK 405
+#define IDM_THEME_LIGHT 406
+
+#define IDM_ABOUT 500
+
+#define IDS_UNTITLED 1
+#define IDS_LINE_COLUMN 2
+#define IDS_TEXT_FILES 4
+#define IDS_ALL_FILES 5
+#define IDS_FILE_TOO_BIG 6
+#define IDS_SAVE_CHANGES 7
+#define IDS_ABOUT_CAPTION 8
+#define IDS_ABOUT_TEXT 9
+#define IDS_CANNOT_FIND 10
+#define IDS_FOUND_FROM_TOP 11
+#define IDS_FOUND_FROM_BOTTOM 12

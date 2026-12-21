@@ -98,7 +98,7 @@ class StatusBar(Window):
             # We prepend 2 extra spaces to take account of rounded corners in Win 11
             self.send_message(SB_SETTEXTW, 0, '  ' + msg if msg else '')
         else:
-            self.send_message(SB_SETTEXTW, part, msg)
+            self.send_message(SB_SETTEXTW, part, ' ' + msg)
 
     ########################################
     #

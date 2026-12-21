@@ -1,0 +1,159 @@
+@echo off
+cd /d %~dp0
+setlocal EnableDelayedExpansion
+
+REM Config
+set APP_NAME=Editor
+set EXE_NAME=editor.exe
+set APP_DIR=%APP_NAME%
+set DATA_DIR=data
+
+REM Cleanup dist folder
+rd /s /q "dist\%APP_NAME%" 2>nul
+del "dist\%APP_NAME%-x64-portable.7z" 2>nul
+del "dist\%APP_NAME%-x64-setup.exe" 2>nul
+
+REM OPTIONAL: "Compile" winapp constants and functions - saves some KB of memory and speeds up app loading.
+rd /s /q "%TMP%\winapp" 2>nul
+for /F "delims=" %%a in ('python -c "import winapp;print(winapp.__path__[0])"') do set "WINAPP_DIR=%%a"
+xcopy /e "%WINAPP_DIR%" "%TMP%\winapp\" >nul
+python -m winapp.tools.compile_const "%TMP%\winapp" "%APP_DIR%"
+python -m winapp.tools.compile_dlls "%TMP%\winapp" "%APP_DIR%"
+
+echo.
+echo ****************************************
+echo Running pyinstaller...
+echo ****************************************
+pyinstaller --noupx -w -n "%APP_NAME%" -i NONE -r "%APP_DIR%\resources.dll" -D "%APP_DIR%\main.py" -p "%TMP%" --contents-directory %DATA_DIR% ^
+--exclude-module comtypes ^
+--exclude-module calendar ^
+--exclude-module compression ^
+--exclude-module email ^
+--exclude-module http ^
+--exclude-module inspect ^
+--exclude-module urllib ^
+--exclude-module zipfile
+
+ren "dist\%APP_NAME%\%APP_NAME%.exe" "%EXE_NAME%"
+rd /s /q "%TMP%\winapp" 2>nul
+
+echo.
+echo ****************************************
+echo Copying resources...
+echo ****************************************
+copy "%APP_DIR%\resources_*.dll" "dist\%APP_NAME%\%DATA_DIR%\" >nul
+
+echo.
+echo ****************************************
+echo Optimizing dist folder...
+echo ****************************************
+del "dist\%APP_NAME%\%DATA_DIR%\api-ms-win-*.dll" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\ucrtbase.dll" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\VCRUNTIME140.dll" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\VCRUNTIME140_1.dll" 2>nul
+
+del "dist\%APP_NAME%\%DATA_DIR%\libcrypto-3.dll" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\libssl-3.dll" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\select.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\unicodedata.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\_bz2.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\_decimal.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\_hashlib.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\_lzma.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\_queue.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\_socket.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\_wmi.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\_ssl.pyd" 2>nul
+del "dist\%APP_NAME%\%DATA_DIR%\_zstd.pyd" 2>nul
+
+call :create_7z
+call :create_installer
+
+:done
+echo.
+echo ****************************************
+echo Done.
+echo ****************************************
+echo.
+if "%NOPAUSE%" == "" pause
+
+endlocal
+goto :eof
+
+
+:create_7z
+if not exist "C:\Program Files\7-Zip\" (
+	echo.
+	echo ****************************************
+	echo 7z.exe not found at default location, omitting .7z creation...
+	echo ****************************************
+	exit /B
+)
+echo.
+echo ****************************************
+echo Creating .7z archives...
+echo ****************************************
+cd dist
+set PATH=C:\Program Files\7-Zip;%PATH%
+7z a "%APP_NAME%-x64-portable.7z" "%APP_NAME%\*"
+cd ..
+exit /B
+
+
+:create_installer
+if not exist "C:\Program Files (x86)\NSIS\" (
+	echo.
+	echo ****************************************
+	echo NSIS not found at default location, omitting installer creation...
+	echo ****************************************
+	exit /B
+)
+echo.
+echo ****************************************
+echo Creating installer...
+echo ****************************************
+
+set DIR=%CD%
+set DIST_DIR=%CD%\dist\%APP_NAME%\
+
+REM Get length of DIST_DIR
+set TF=%TMP%\x
+echo %DIST_DIR%> %TF%
+for %%? in (%TF%) do set /a LEN=%%~z? - 2
+del %TF%
+
+call :make_abs_nsh nsis\uninstall_list.nsh
+
+del "%NSH%" 2>nul
+
+cd "%DIST_DIR%"
+
+for /F %%f in ('dir /b /a-d') do (
+	echo Delete "$INSTDIR\%%f" >> "%NSH%"
+)
+
+for /F %%d in ('dir /s /b /aD') do (
+	cd "%%d"
+	set DIR_REL=%%d
+	for /F %%f IN ('dir /b /a-d 2^>nul') do (
+		echo Delete "$INSTDIR\!DIR_REL:~%LEN%!\%%f" >> "%NSH%"
+	)
+)
+
+cd "%DIST_DIR%"
+
+for /F %%d in ('dir /s /b /ad^|sort /r') do (
+	set DIR_REL=%%d
+	echo RMDir "$INSTDIR\!DIR_REL:~%LEN%!" >> "%NSH%"
+)
+
+cd "%DIR%"
+set PATH=C:\Program Files (x86)\NSIS;%PATH%
+makensis "nsis\make-installer-%APP_NAME%.nsi"
+del nsis\uninstall_list.nsh
+exit /B
+
+
+:make_abs_nsh
+set NSH=%~dpnx1%
+exit /B

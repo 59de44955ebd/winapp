@@ -27,6 +27,8 @@ advapi32.RegQueryValueExW.argtypes = (HKEY, LPCWSTR, LPDWORD, LPDWORD, LPVOID, L
 advapi32.RegQueryValueExW.restype = LSTATUS
 advapi32.RegSetValueExW.argtypes = (HKEY, LPCWSTR, DWORD, DWORD, LPVOID, DWORD)
 advapi32.RegSetValueExW.restype = LSTATUS
+advapi32.RegEnumValueW.argtypes = (HKEY, DWORD, LPWSTR, LPDWORD, LPDWORD, LPDWORD, LPVOID, LPDWORD)
+advapi32.RegEnumValueW.restype = LSTATUS
 
 ########################################
 # comctl32

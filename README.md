@@ -99,7 +99,7 @@ main = MainDlg(HMOD_RESOURCES, dialog_id = 1)
 main.run()
 ```
 
-The [templates folder](templates/) contains a more advanced [example](templates/dialog_app/), here a screenshot of it in light and dark mode:
+Folder [demos](demos/) contains a more advanced [example](demos/dialog_app_demo/), here a screenshot of it in light and dark mode:
 
 ![](screenshots/dialog_app.png)
 
@@ -167,9 +167,10 @@ For the interaction of windows/controls that are under your code control, instea
 
 Folder [tools](winapp/tools/) contains a script called [rc_compile.py](winapp/tools/rc_compile.py) as well as a minimal set of binaries needed for compiling plain-text `.rc` recources files into a `resources.dll` file that contains all resources your application needs, e.g. menus, accelerator tables, dialogs, bitmaps, icons, a version resource, a manifest etc.
 
-Executing the following command inside a resources folder would compile `resources.rc` and save both a `resources.dll` and a `resources.py` in the parent folder:
+Executing the following commands inside a resources folder would compile `resources.rc` and save both a `resources.dll` and a `resources_h.py` in the parent folder:
 ```
-python -m winapp.tools.rc_compile resources.rc ..
+python -m winapp.tools.rc_compile resources.rc ..\resources.dll
+python -m winapp.tools.make_resources_h . ..
 ```
 
 While developing you can then load this compiled `resources.dll` as external module.
@@ -182,7 +183,7 @@ Here a minimal demo app that loads an application menu (i.e. the main window's m
 import os
 import sys
 from winapp.mainwin import *
-from resources import *
+from resources_h import *
 
 IS_FROZEN = getattr(sys, 'frozen', False)
 if IS_FROZEN:
@@ -216,3 +217,11 @@ set APP_DIR=src\my_app
 
 pyinstaller --noupx -w -n "%APP_NAME%" -i NONE -r "%APP_DIR%\resources.dll" -D "%APP_DIR%\main.py"
 ```
+
+## Demos
+
+In addition to the `controls_demo` and the `dialog_app_demo` the [demos folder](demos/) also contains demo [Editor](demos/editor/), which is basically a rewrite of classic [Windows Notepad](https://en.wikipedia.org/wiki/Windows_Notepad), but with dark mode support.
+
+Demo `Editor` also demonstrates how localisation can be implemented via (optional) external `resources_<locale>.dll` files. The core application is english localized, but if a `resources_<locale>.dll` matching the user's locale (e.g. `de_De` or `fr_FR`) is found at runtime, this will be used instead.
+
+

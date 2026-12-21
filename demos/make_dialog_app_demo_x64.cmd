@@ -3,13 +3,14 @@ cd /d %~dp0
 setlocal EnableDelayedExpansion
 
 REM Config
-set APP_NAME=Dialog App
-set APP_DIR=.
+set APP_NAME=dialog_app_demo
+set APP_DIR=%APP_NAME%
 set EXE_NAME=dialog.exe
 set DATA_DIR=data
 
 REM Cleanup dist folder
 rd /s /q "dist\%APP_NAME%" 2>nul
+del "dist\%APP_NAME%-x64-portable.7z" 2>nul
 
 REM OPTIONAL: "Compile" winapp constants and functions - saves some KB of memory and speeds up app loading.
 rd /s /q "%TMP%\winapp" 2>nul
@@ -22,7 +23,7 @@ echo.
 echo ****************************************
 echo Running pyinstaller...
 echo ****************************************
-pyinstaller --noupx -w -n "%APP_NAME%" -i NONE -r "resources.dll" -D "main.py" -p "%TMP%" --contents-directory %DATA_DIR% ^
+pyinstaller --noupx -w -n "%APP_NAME%" -i NONE -r "%APP_DIR%\resources.dll" -D "%APP_DIR%\main.py" -p "%TMP%" --contents-directory %DATA_DIR% ^
 --exclude-module comtypes ^
 --exclude-module calendar ^
 --exclude-module compression ^
@@ -58,6 +59,8 @@ del "dist\%APP_NAME%\%DATA_DIR%\_wmi.pyd" 2>nul
 del "dist\%APP_NAME%\%DATA_DIR%\_ssl.pyd" 2>nul
 del "dist\%APP_NAME%\%DATA_DIR%\_zstd.pyd" 2>nul
 
+call :create_7z
+
 :done
 echo.
 echo ****************************************
@@ -67,3 +70,23 @@ echo.
 if "%NOPAUSE%" == "" pause
 
 endlocal
+goto :eof
+
+
+:create_7z
+if not exist "C:\Program Files\7-Zip\" (
+	echo.
+	echo ****************************************
+	echo 7z.exe not found at default location, omitting .7z creation...
+	echo ****************************************
+	exit /B
+)
+echo.
+echo ****************************************
+echo Creating .7z archives...
+echo ****************************************
+cd dist
+set PATH=C:\Program Files\7-Zip;%PATH%
+7z a "%APP_NAME%-x64-portable.7z" "%APP_NAME%\*"
+cd ..
+exit /B

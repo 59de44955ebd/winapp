@@ -2,7 +2,7 @@ from setuptools import setup
 
 setup(
     name='winapp',
-    version='0.3.0',
+    version='0.4.0',
     description='Simple Python GUI toolkit for Windows',
     url='https://github.com/59de44955ebd/winapp',
     author='59de44955ebd',

@@ -6,7 +6,7 @@ import sys
 
 if __name__ == '__main__':
     if len(sys.argv) < 3:
-        print('Usage: make_accels.py <menu-rc-file> <accels-rc-file> [accels-combine-text-file]')
+        print(f'Usage: {os.path.basename(__file__)} <menu-rc-file> <accels-rc-file> [accels-combine-text-file]')
         sys.exit()
 
     RC_FILE_MENU = sys.argv[1]

@@ -1,0 +1,16 @@
+#include "resources.h"
+
+STRINGTABLE DISCARDABLE
+BEGIN
+  IDS_UNTITLED "Untitled"
+  IDS_LINE_COLUMN "Line {}, Column {}"
+  IDS_TEXT_FILES "Text Files"
+  IDS_ALL_FILES "All Files"
+  IDS_FILE_TOO_BIG "This file is too big!"
+  IDS_SAVE_CHANGES "Do you want to save changes to {}?"
+  IDS_ABOUT_CAPTION "About {}"
+  IDS_ABOUT_TEXT "{} v{}.{}\n\nA clone of Notepad written in pure Python."
+  IDS_CANNOT_FIND "Cannot find ""{}"""
+  IDS_FOUND_FROM_TOP "Found next from the top"
+  IDS_FOUND_FROM_BOTTOM "Found next from the bottom"
+END

@@ -31,7 +31,7 @@ from winapp.controls_themed.trackbar import *
 from winapp.controls_themed.treeview import *
 from winapp.controls_themed.updown import *
 
-from resources import *
+from resources_h import *
 
 DEFAULT_WIDTH = 150
 LISTBOX_WIDTH = 135
@@ -386,7 +386,7 @@ class Main(MainWin):
             container,
             style = WS_CHILD, # | MCS_DAYSTATE,
             left = x, top = y,
-            width = 180 + 50, height = 160,
+            width = 230, height = 160,
         )
         CONTROLS.append(monthcal)
 

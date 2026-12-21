@@ -200,9 +200,6 @@ comdlg32.FindTextW.restype = HWND
 comdlg32.ReplaceTextW.argtypes = (POINTER(FINDREPLACEW),)
 comdlg32.ReplaceTextW.restype = HWND
 
-# Returned FINDREPLACEW *must* be saved to prevent garbage collection
-fr = None
-
 ########################################
 #
 ########################################
@@ -248,15 +245,15 @@ def show_font_dialog(
     cf = CHOOSEFONTW(
         hwndOwner = parent_hwnd,
         lpLogFont = pointer(lf),
-        Flags = (CF_INITTOLOGFONTSTRUCT if font_name is not None else 0) | CF_NOSCRIPTSEL | CF_EFFECTS  #| CF_ENABLEHOOK
+        Flags = (CF_INITTOLOGFONTSTRUCT if font_name is not None else 0) | CF_NOSCRIPTSEL #| CF_EFFECTS  #| CF_ENABLEHOOK
     )
     if comdlg32.ChooseFontW(byref(cf)):
         return (
             lf.lfFaceName,
             kernel32.MulDiv(-lf.lfHeight, 72, DPI_Y) if lf.lfHeight < 0 else lf.lfHeight,
             lf.lfWeight,
-            lf.lfItalic,
-            lf.lfUnderline
+            bool(lf.lfItalic),
+#            bool(lf.lfUnderline)
         )
 
 ########################################
@@ -292,7 +289,7 @@ def show_message_box_modern(parent_hwnd = None, text = '', window_text = '', com
 ########################################
 def show_open_file_dialog(
     parent_hwnd = None,
-    title = 'Open...',
+    title = None,
     default_extension = '',
     filter_string = 'All Files (*.*)\0*.*\0\0',
     initial_path = ''
@@ -315,7 +312,7 @@ def show_open_file_dialog(
 ########################################
 def show_save_file_dialog(
     parent_hwnd = None,
-    title = 'Save...',
+    title = None,
     default_extension = '',
     filter_string = 'All Files (*.*)\0*.*\0\0',
     initial_path = '',
@@ -346,20 +343,6 @@ def show_save_file_dialog(
     return file_buffer[:].split('\0', 1)[0] if ok else None
 
 ########################################
-#
-########################################
-def show_page_setup_dialog(parent_hwnd = None, pt_print_paper_size = None, rc_print_margins = None):
-    psd = PAGESETUPDLGW()
-    psd.hwndOwner = parent_hwnd
-    psd.Flags = PSD_INHUNDREDTHSOFMILLIMETERS | PSD_MARGINS
-    if pt_print_paper_size:
-        psd.ptPaperSize = pt_print_paper_size
-    if rc_print_margins:
-        psd.rtMargin = rc_print_margins
-    ok = comdlg32.PageSetupDlgW(byref(psd))
-    return bool(ok), psd #.ptPaperSize, psd.rtMargin
-
-########################################
 # | PD_PRINTSETUP
 ########################################
 def show_print_dialog(parent_hwnd = None, flags = PD_RETURNDC | PD_USEDEVMODECOPIES | PD_NOSELECTION):
@@ -376,55 +359,3 @@ def show_print_dialog(parent_hwnd = None, flags = PD_RETURNDC | PD_USEDEVMODECOP
     pdlg.nStartPage = 0XFFFFFFFF  # START_PAGE_GENERAL
     ok = comdlg32.PrintDlgW(byref(pdlg))
     return bool(ok), pdlg
-
-########################################
-#
-########################################
-def show_find_dialog(parent_hwnd, dialog_proc = None, find_what = '', max_len = MAX_PATH):
-    global fr
-    fr = FINDREPLACEW()
-    fr.hwndOwner = parent_hwnd
-    fr.Flags = FR_DOWN | FR_FINDNEXT | (FR_ENABLEHOOK if dialog_proc else 0)
-    fr.lpstrFindWhat = cast(create_unicode_buffer(find_what, max_len), c_wchar_p)
-    fr.wFindWhatLen = max_len
-    if dialog_proc:
-        fr.lpfnHook = dialog_proc
-    hwnd = comdlg32.FindTextW(fr)
-    user32.ShowWindow(hwnd, SW_SHOW)
-    return fr, hwnd
-
-########################################
-#
-########################################
-def show_replace_dialog(parent_hwnd, dialog_proc = None, find_what = '', replace_with = '', max_len = MAX_PATH):
-    global fr
-    fr = FINDREPLACEW()
-    fr.hwndOwner = parent_hwnd
-    fr.Flags = FR_DOWN | FR_FINDNEXT | FR_HIDEWHOLEWORD | (FR_ENABLEHOOK if dialog_proc else 0)
-    fr.lpstrFindWhat = cast(create_unicode_buffer(find_what, max_len), c_wchar_p)
-    fr.wFindWhatLen = max_len
-    fr.lpstrReplaceWith = cast(create_unicode_buffer(replace_with, max_len), c_wchar_p)
-    fr.wReplaceWithLen = max_len
-    if dialog_proc:
-        fr.lpfnHook = dialog_proc
-    hwnd = comdlg32.ReplaceTextW(fr)
-    user32.ShowWindow(hwnd, SW_SHOW)
-    return fr, hwnd
-
-#if __name__ == '__main__':
-#    show_about_windows()
-#    print(show_color_dialog())
-#    print(show_font_dialog())
-#    show_message_box(None, 'Hello World!', is_dark = True)
-#    show_message_box_modern(None, 'Hello World!\n\nHow are you?')
-#    print(show_open_file_dialog())
-#    print(show_save_file_dialog())
-#    print(show_page_setup_dialog())
-#    print(show_print_dialog())
-
-#    from winapp.mainwin import *
-#    main = MainWin(width=240, height=240, window_text='Find')
-#    main.show()
-#    show_find_dialog(main.hwnd, find_what = 'Hello')
-#    show_replace_dialog(main.hwnd, find_what = 'Hello', replace_with = 'World')
-#    main.run()

@@ -4,7 +4,7 @@ import sys
 from winapp.mainwin_themed import *
 from winapp.controls_themed.statusbar import *
 
-from resources import *
+from resources_h import *
 
 if getattr(sys, 'frozen', False):
     HMOD_RESOURCES = kernel32.GetModuleHandleW(None)

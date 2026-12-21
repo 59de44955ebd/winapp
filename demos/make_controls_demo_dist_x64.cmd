@@ -10,7 +10,7 @@ set DATA_DIR=data
 
 REM Cleanup dist folder
 rd /s /q "dist\%APP_NAME%" 2>nul
-del "dist\%APP_NAME%-portable-x64.7z" 2>nul
+del "dist\%APP_NAME%-x64-portable.7z" 2>nul
 
 REM OPTIONAL: "Compile" winapp constants and functions - saves some KB of memory and speeds up app loading.
 rd /s /q "%TMP%\winapp" 2>nul
@@ -87,6 +87,6 @@ echo Creating .7z archives...
 echo ****************************************
 cd dist
 set PATH=C:\Program Files\7-Zip;%PATH%
-7z a "%APP_NAME%-portable-x64.7z" "%APP_NAME%\*"
+7z a "%APP_NAME%-x64-portable.7z" "%APP_NAME%\*"
 cd ..
 exit /B

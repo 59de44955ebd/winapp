@@ -1,0 +1,10 @@
+#include "windows.h"
+#include "resources.h"
+
+#include "accels.rc"
+#include "version.rc"
+
+1 ICON DISCARDABLE "app.ico"
+
+#include "de_DE/menu.rc"
+#include "de_DE/strings.rc"

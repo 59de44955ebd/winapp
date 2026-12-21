@@ -1,0 +1,60 @@
+#include "windows.h"
+#include "resources.h"
+
+1 MENU
+BEGIN
+  POPUP "&Datei"
+  BEGIN
+    MENUITEM "&Neu\tStrg+N", IDM_NEW
+    MENUITEM "Ö&ffnen...\tStrg+O", IDM_OPEN
+    MENUITEM "&Speichern\tStrg+S", IDM_SAVE
+    MENUITEM "Speichern &unter...\tStrg+Umschalt+S", IDM_SAVE_AS
+    MENUITEM SEPARATOR
+    MENUITEM "Seite ein&richten...", IDM_PAGE_SETUP
+    MENUITEM "&Drucken...\tStrg+P", IDM_PRINT
+    MENUITEM SEPARATOR
+    MENUITEM "&Beenden", IDM_EXIT
+  END
+  POPUP "&Bearbeiten"
+  BEGIN
+    MENUITEM "&Rückgängig\tStrg+Z", IDM_UNDO,GRAYED
+    MENUITEM SEPARATOR
+    MENUITEM "&Ausschneiden\tStrg+X", IDM_CUT,GRAYED
+    MENUITEM "&Kopieren\tStrg+C", IDM_COPY,GRAYED
+    MENUITEM "&Einfügen\tStrg+V", IDM_PASTE
+    MENUITEM "&Löschen\tEntf", IDM_DELETE,GRAYED
+    MENUITEM SEPARATOR
+    MENUITEM "S&uchen\tStrg+F", IDM_FIND,GRAYED
+    MENUITEM "&Weitersuchen\tF3", IDM_FIND_NEXT,GRAYED
+    MENUITEM "&Vorherige suchen\tUmschalt+F3", IDM_FIND_PREVIOUS,GRAYED
+    MENUITEM "&Ersetzen...\tStrg+H", IDM_REPLACE,GRAYED
+    MENUITEM SEPARATOR
+    MENUITEM "Alles &markieren\tStrg+A", IDM_SELECT_ALL
+  END
+  POPUP "F&ormat"
+  BEGIN
+    MENUITEM "&Zeilenumbruch\tAlt+W", IDM_WORD_WRAP
+    MENUITEM "&Schriftart...", IDM_FONT
+  END
+  POPUP "&Ansicht"
+  BEGIN
+    POPUP "&Erscheinungsbild"
+    BEGIN
+      MENUITEM "&System", IDM_THEME_AUTO
+      MENUITEM "&Dunkel", IDM_THEME_DARK
+      MENUITEM "&Hell", IDM_THEME_LIGHT
+    END
+    MENUITEM SEPARATOR
+    POPUP "&Zoom"
+    BEGIN
+      MENUITEM "&Vergrößern\tStrg+Plus", IDM_ZOOM_IN
+      MENUITEM "Ver&kleinern\tStrg+Minus", IDM_ZOOM_OUT
+      MENUITEM "&Standardansicht\tStrg+R", IDM_ZOOM_RESET
+    END
+    MENUITEM "Status&leiste", IDM_STATUSBAR
+  END
+  POPUP "&Hilfe"
+  BEGIN
+    MENUITEM "Inf&o\tF1", IDM_ABOUT
+  END
+END

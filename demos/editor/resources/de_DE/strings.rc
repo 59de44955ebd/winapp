@@ -1,0 +1,16 @@
+#include "resources.h"
+
+STRINGTABLE DISCARDABLE
+BEGIN
+  IDS_UNTITLED "Unbekannt"
+  IDS_LINE_COLUMN "Zeile {}, Spalte {}"
+  IDS_TEXT_FILES "Textdateien"
+  IDS_ALL_FILES "Alle Dateien"
+  IDS_FILE_TOO_BIG "Diese Datei ist zu groß!"
+  IDS_SAVE_CHANGES "Möchten Sie Änderungen an {} speichern?"
+  IDS_ABOUT_CAPTION "Info über {}"
+  IDS_ABOUT_TEXT "{} v{}.{}\n\nEin in Python geschriebener Notepad Klon."
+  IDS_CANNOT_FIND """{}"" kann nicht gefunden werden."
+  IDS_FOUND_FROM_TOP "Nächster Treffer von oben"
+  IDS_FOUND_FROM_BOTTOM "Nächster Treffer von unten"
+END
