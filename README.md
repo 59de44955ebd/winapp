@@ -222,6 +222,6 @@ pyinstaller --noupx -w -n "%APP_NAME%" -i NONE -r "%APP_DIR%\resources.dll" -D "
 
 In addition to the `controls_demo` and the `dialog_app_demo` the [demos folder](demos/) also contains demo [Editor](demos/editor/), which is basically a rewrite of classic [Windows Notepad](https://en.wikipedia.org/wiki/Windows_Notepad), but with dark mode support.
 
+![](screenshots/editor_dark.png)
+
 Demo `Editor` also demonstrates how localisation can be implemented via (optional) external `resources_<locale>.dll` files. The core application is english localized, but if a `resources_<locale>.dll` matching the user's locale (e.g. `de_De` or `fr_FR`) is found at runtime, this will be used instead.
-
-
