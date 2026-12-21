@@ -357,7 +357,6 @@ class Main(MainWin):
     ########################################
     def quit(self, *args):
         if not self._handle_dirty():
-            self.edit.set_focus()
             return 1
         self.show(SW_RESTORE)
         rc = self.get_window_rect()
@@ -448,6 +447,8 @@ class Main(MainWin):
     #
     ########################################
     def _load_file(self, filename):
+        if not self._handle_dirty():
+            return
         if os.stat(filename).st_size > MAX_EDITOR_TEXT_LEN:
             return show_message_box(self.hwnd, _(IDS_FILE_TOO_BIG), APP_NAME, MB_ICONWARNING | MB_OK)
         try:
