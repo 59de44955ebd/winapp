@@ -5,3 +5,4 @@ dist/
 *.spec
 _backup.rar
 *.egg-info
+/utilities/ResourceHacker.ini

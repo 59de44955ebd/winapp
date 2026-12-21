@@ -1,10 +1,10 @@
 # WinApp
 
-WinApp is a simple Python GUI toolkit and WinAPI wrapper for Windows without any external dependancies, other then Python and Windows itself.
+WinApp is a simple Python GUI toolkit and WinAPI wrapper for Windows without any external dependancies, other then Python and Windows itself. It's a lightweight alternative to [pywin32](https://pypi.org/project/pywin32/), with dark mode support built in and easier to freeze.
 
-The idea is to allow to create relatively small and fast Windows applications (`.exes`) using Python, applications that are based on the classic [Windows API](https://en.wikipedia.org/wiki/Windows_API) and basically written in a [Petzold](https://en.wikipedia.org/wiki/Charles_Petzold) C style, with some syntactic OOP sugar added on top.
+Its purpose is the creation of relatively small and fast Windows applications (`.exes`) using Python, applications that are based on the classic [Windows API](https://en.wikipedia.org/wiki/Windows_API) and basically written in a [Petzold](https://en.wikipedia.org/wiki/Charles_Petzold) C style, with some syntactic OOP sugar added on top.
 
-Demo application [controls_demo](demos/controls_demo/) allows to see various controls etc. and switch between light and dark mode. 
+Demo application [controls_demo](demos/controls_demo/) allows to see various controls and switch between light and dark mode (via `Ctrl+D`). 
 
 ![](screenshots/controls_demo_win11_dark.png)
 
@@ -107,7 +107,7 @@ A nice little tool for creating and editing such dialogs - as well as dealing wi
 
 <img src="screenshots/resed.png" alt="drawing" width="400"/>
 
-A copy of ResEd can be found in the [utilities folder](/utilities/ResEd).
+A copy of ResEd can be found in the [utilities folder](/utilities/ResEd). This folder also contains copies of [Resource Hacker](https://www.angusj.com/resourcehacker/) (for inspecting and editing resources in binaries) and [Control Spy](https://learn.microsoft.com/en-us/windows/win32/controls/control-spy) (for inspecting received messages and sent notifications of various Windows controls).
 
 ## Controls
 
@@ -116,12 +116,12 @@ Python [wrapper classes](winapp/controls/) are provided for the following 26 nat
 * [Animation](https://learn.microsoft.com/en-us/windows/win32/controls/animation-control-reference)
 * [Button](https://learn.microsoft.com/en-us/windows/win32/controls/buttons)
 * [ComboBox](https://learn.microsoft.com/en-us/windows/win32/controls/combo-boxes)
-* [ComboBoxEx](https://learn.microsoft.com/en-us/windows/win32/controls/comboboxex-control-reference)
+* [ComboBoxEx](https://learn.microsoft.com/en-us/windows/win32/controls/comboboxex-control-reference) (ComboBox with images)
 * [DateTimePicker](https://learn.microsoft.com/en-us/windows/win32/controls/date-and-time-picker-control-reference)
 * [Edit](https://learn.microsoft.com/en-us/windows/win32/controls/edit-controls)
 * [Header](https://learn.microsoft.com/en-us/windows/win32/controls/header-control-reference)
-* [HotKey](https://learn.microsoft.com/en-us/windows/win32/controls/hot-key-control-reference)
-* [IpAddress](https://learn.microsoft.com/en-us/windows/win32/controls/ip-address-control-reference)
+* [HotKey](https://learn.microsoft.com/en-us/windows/win32/controls/hot-key-control-reference) (input for key shortcuts)
+* [IpAddress](https://learn.microsoft.com/en-us/windows/win32/controls/ip-address-control-reference) (input for IPv4 addresses)
 * [ListBox](https://learn.microsoft.com/en-us/windows/win32/controls/list-boxes)
 * [ListView](https://learn.microsoft.com/en-us/windows/win32/controls/list-view-control-reference)
 * [MonthCalendar](https://learn.microsoft.com/en-us/windows/win32/controls/month-calendar-control-reference)
@@ -130,9 +130,9 @@ Python [wrapper classes](winapp/controls/) are provided for the following 26 nat
 * [Rebar](https://learn.microsoft.com/en-us/windows/win32/controls/rebar-control-reference)
 * [RichEdit](https://learn.microsoft.com/en-us/windows/win32/controls/rich-edit-controls)
 * [Scrollbar](https://learn.microsoft.com/en-us/windows/win32/controls/scroll-bars)
-* [Static](https://learn.microsoft.com/en-us/windows/win32/controls/static-controls)
+* [Static](https://learn.microsoft.com/en-us/windows/win32/controls/static-controls) (non-editable text)
 * [StatusBar](https://learn.microsoft.com/en-us/windows/win32/controls/status-bar-reference)
-* [SysLink](https://learn.microsoft.com/en-us/windows/win32/controls/syslink-control-entry)
+* [SysLink](https://learn.microsoft.com/en-us/windows/win32/controls/syslink-control-entry) (text with hyperlinks)
 * [TabControl](https://learn.microsoft.com/en-us/windows/win32/controls/tab-control-reference)
 * [Toolbar](https://learn.microsoft.com/en-us/windows/win32/controls/toolbar-control-reference)
 * [Tooltips](https://learn.microsoft.com/en-us/windows/win32/controls/tooltip-control-reference)
@@ -144,7 +144,7 @@ All controls optionally also support [theming](winapp/controls_themed/) (light/d
 
 ## Custom Controls
 
-Mainly for demonstration purposes, to show how custom controls can be written, 2 [custom controls](winapp/custom_controls) are provided:
+Mainly for demonstration purposes, to show how custom controls can be written, two [custom controls](winapp/custom_controls) are provided:
 
 * [Slider](winapp/custom_controls/slider.py)
 * [Splitter](winapp/custom_controls/splitter.py)
@@ -222,6 +222,6 @@ pyinstaller --noupx -w -n "%APP_NAME%" -i NONE -r "%APP_DIR%\resources.dll" -D "
 
 In addition to `controls_demo` and `dialog_app_demo` the [demos folder](demos/) also contains demo [Editor](demos/editor/), which is basically a clone/rewrite of classic [Windows Notepad](https://en.wikipedia.org/wiki/Windows_Notepad), but with dark mode support.
 
-![](screenshots/editor_dark.png)
+Demo `Editor` demonstrates various dialog types (open/save file, page setup, print, search, replace), printing on a printer and how localisation can be implemented via (optional) external `resources_<locale>.dll` files. The core application is english localized, but if a `resources_<locale>.dll` matching the user's locale (e.g. `resources_de_DE.dll` or `resources_fr_FR.dll`) is found at runtime (in the app's companion folder `data`), this will be used instead.
 
-Demo `Editor` also demonstrates how localisation can be implemented via (optional) external `resources_<locale>.dll` files. The core application is english localized, but if a `resources_<locale>.dll` matching the user's locale (e.g. `resources_de_DE.dll` or `resources_fr_FR.dll`) is found at runtime (in the app's companion folder `data`), this will be used instead.
+![](screenshots/editor_dark.png)
