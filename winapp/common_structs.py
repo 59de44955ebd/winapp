@@ -61,6 +61,8 @@ class LOGFONTW(Structure):
         ('lfFaceName', WCHAR * LF_FACESIZE),
     ]
 
+FONTENUMPROCW = CFUNCTYPE(INT, POINTER(LOGFONTW), LPVOID, DWORD, LPARAM)
+
 class MEASUREITEMSTRUCT(Structure):
     _fields_ = [
         ("CtlType", UINT),

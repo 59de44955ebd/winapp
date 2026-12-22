@@ -220,19 +220,9 @@ class Main(MainWin):
         self._fr.lpstrReplaceWith = ''
         self._fr.wReplaceWithLen = MAX_PATH
 
-        ########################################
-        # Make portrait/landscape switch in page setup dialog persistant in session
-        ########################################
-        def _dlg_hook_proc(hwnd, msg, wparam, lparam):
-            if msg == WM_INITDIALOG:
-                if self._psd.ptPaperSize.x > self._psd.ptPaperSize.y:
-                    user32.SendDlgItemMessageW(hwnd, 1057, BM_SETCHECK, BST_CHECKED, 0)
-            return 0
-
         self._psd = PAGESETUPDLGW()
         self._psd.hwndOwner = self.hwnd
-        self._psd.Flags = PSD_INHUNDREDTHSOFMILLIMETERS | PSD_MARGINS | PSD_ENABLEPAGESETUPHOOK
-        self._psd.lpfnPageSetupHook = DLGHOOKPROC(_dlg_hook_proc)
+        self._psd.Flags = PSD_INHUNDREDTHSOFMILLIMETERS | PSD_MARGINS
         self._psd.ptPaperSize = POINT(21000, 29700)  # DIN A4, in mm/100
         self._psd.rtMargin = RECT(1000, 1500, 1000, 1500)  # in mm/100
 
@@ -300,7 +290,7 @@ class Main(MainWin):
             pos = haystack.rfind(needle, 0, sel_start.value)
 
         if pos < 0:
-            if not (self._fr.Flags & FR_NOWRAPAROUND):
+            if self._fr.Flags & FR_WRAPAROUND:
                 if self._fr.Flags & FR_DOWN:
                     pos = haystack.find(needle, 0, sel_end.value)
                     self.statusbar.set_text(_(IDS_FOUND_FROM_TOP) if pos > -1 else '')
@@ -558,7 +548,20 @@ class Main(MainWin):
     #
     ########################################
     def page_setup(self):
+#        comdlg32.PageSetupDlgW(byref(self._psd))
+        h_global_mem = None
+        if self._psd.ptPaperSize.x > self._psd.ptPaperSize.y:
+            dm = DEVMODEW()
+            dm.dmFields = DM_ORIENTATION
+            dm.dmOrientation = DMORIENT_LANDSCAPE
+            h_global_mem = kernel32.GlobalAlloc(GHND, sizeof(DEVMODEW))
+            lp_global_mem = kernel32.GlobalLock(h_global_mem)
+            memmove(lp_global_mem, addressof(dm), sizeof(DEVMODEW))
+            kernel32.GlobalUnlock(h_global_mem)
+            self._psd.hDevMode = h_global_mem
         comdlg32.PageSetupDlgW(byref(self._psd))
+        if h_global_mem:
+            kernel32.GlobalFree(h_global_mem)
 
     ########################################
     #

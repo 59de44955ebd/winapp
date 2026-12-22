@@ -94,6 +94,47 @@ class OPENFILENAMEW(Structure):
 # PageSetup
 ########################################
 
+class DEVMODEW(Structure):
+    def __init__(self, *args, **kwargs):
+        super(DEVMODEW, self).__init__(*args, **kwargs)
+        self.dmSize = sizeof(self)
+    _fields_ = [
+        ("dmDeviceName",        WCHAR * CCHDEVICENAME),
+        ("dmSpecVersion",       WORD),
+        ("dmDriverVersion",     WORD),
+        ("dmSize",              WORD),
+        ("dmDriverExtra",       WORD),
+        ("dmFields",            DWORD),
+        ("dmOrientation",       SHORT),
+        ("dmPaperSize",         SHORT),
+        ("dmPaperLength",       SHORT),
+        ("dmPaperWidth",        SHORT),
+        ("dmScale",             SHORT),
+        ("dmCopies",            SHORT),
+        ("dmDefaultSource",     SHORT),
+        ("dmPrintQuality",      SHORT),
+        ("dmColor",             SHORT),
+        ("dmDuplex",            SHORT),
+        ("dmYResolution",       SHORT),
+        ("dmTTOption",          SHORT),
+        ("dmCollate",           SHORT),
+        ("dmFormName",          WCHAR * CCHFORMNAME),
+        ("dmLogPixels",         WORD),
+        ("dmBitsPerPel",        DWORD),
+        ("dmPelsWidth",         DWORD),
+        ("dmPelsHeight",        DWORD),
+        ("dmDisplayFlags",      DWORD),
+        ("dmDisplayFrequency",  DWORD),
+        ("dmICMMethod",         DWORD),
+        ("dmICMIntent",         DWORD),
+        ("dmMediaType",         DWORD),
+        ("dmDitherType",        DWORD),
+        ("dmReserved1",         DWORD),
+        ("dmReserved2",         DWORD),
+        ("dmPanningWidth",      DWORD),
+        ("dmPanningHeight",     DWORD),
+    ]
+
 class PAGESETUPDLGW(Structure):
     def __init__(self, *args, **kwargs):
         super(PAGESETUPDLGW, self).__init__(*args, **kwargs)
@@ -248,13 +289,13 @@ def show_font_dialog(
         Flags = (CF_INITTOLOGFONTSTRUCT if font_name is not None else 0) | CF_NOSCRIPTSEL #| CF_EFFECTS  #| CF_ENABLEHOOK
     )
     if comdlg32.ChooseFontW(byref(cf)):
-        return (
+        return [
             lf.lfFaceName,
             kernel32.MulDiv(-lf.lfHeight, 72, DPI_Y) if lf.lfHeight < 0 else lf.lfHeight,
             lf.lfWeight,
             bool(lf.lfItalic),
-#            bool(lf.lfUnderline)
-        )
+            bool(lf.lfUnderline)
+        ]
 
 ########################################
 # Classic MessageBox
