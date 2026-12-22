@@ -1,0 +1,17 @@
+#include "windows.h"
+#include "resources.h"
+
+#include "version.rc"
+
+IDI_LIGHT ICON DISCARDABLE "app_light.ico"
+IDI_DARK ICON DISCARDABLE "app_dark.ico"
+
+1 MENU
+BEGIN
+  POPUP "Popup"
+  BEGIN
+    MENUITEM "&About", IDM_ABOUT
+    MENUITEM SEPARATOR
+    MENUITEM "&Exit", IDM_EXIT
+  END
+END

@@ -304,14 +304,9 @@ def show_message_box(parent_hwnd = None, text = '', window_text = '', utype = MB
     return user32.MessageBoxW(parent_hwnd, text, window_text, utype)
 
 ########################################
-# Modern UWP MessageBox - if content contains \n\n, the text before is used as instruction
+# Modern UWP MessageBox
 ########################################
-def show_message_box_modern(parent_hwnd = None, text = '', window_text = '', common_buttons = TDCBF_OK_BUTTON, icon = TD_INFORMATION_ICON):
-    parts = text.split('\n\n', 1)
-    if len(parts) > 1:
-        instruction, text = parts
-    else:
-        instruction = None
+def show_message_box_modern(parent_hwnd = None, instruction = '', text = '', window_text = '', common_buttons = TDCBF_OK_BUTTON, icon = 0):
     button_pressed = INT(0)
     comctl32.TaskDialog(
         parent_hwnd,

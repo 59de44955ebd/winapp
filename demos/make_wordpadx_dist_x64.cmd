@@ -56,7 +56,7 @@ del "dist\%APP_NAME%\%DATA_DIR%\_wmi.pyd" 2>nul
 del "dist\%APP_NAME%\%DATA_DIR%\_ssl.pyd" 2>nul
 del "dist\%APP_NAME%\%DATA_DIR%\_zstd.pyd" 2>nul
 
-::call :create_7z
+call :create_7z
 call :create_installer
 
 :done

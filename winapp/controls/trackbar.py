@@ -38,7 +38,9 @@ class Trackbar(Window):
 
         self.send_message(TBM_SETPAGESIZE, 0, 0)
 
+        ########################################
         # Makes slider scroll to click position
+        ########################################
         def _on_WM_LBUTTONDOWN(hwnd, wparam, lparam):
             x = GET_X_LPARAM(lparam)
             rc = RECT()

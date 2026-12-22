@@ -241,3 +241,9 @@ Differences to original WordPad:
 * Localized only for english and german (more languages can be added by duplicating and editing .json files in the resources folder)
 
 ![](screenshots/wordpadx.png)
+
+### Brightness Control
+
+[Brightness Control](demos/brightnesscontrol/) demonstrates how to write system tray apps. While running (in the background, i.e. without visible window and taskbar entry), it adds an icon to the system tray. If you click on this icon, a slider (trackbar) is shown that allows to adjust the brightness of the (first) display/monitor.
+
+![](screenshots/brightnesscontrol.png)
