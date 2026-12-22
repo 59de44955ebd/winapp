@@ -220,8 +220,24 @@ pyinstaller --noupx -w -n "%APP_NAME%" -i NONE -r "%APP_DIR%\resources.dll" -D "
 
 ## Demos
 
-In addition to `controls_demo` and `dialog_app_demo` the [demos folder](demos/) also contains demo [Editor](demos/editor/), which is basically a clone/rewrite of classic [Windows Notepad](https://en.wikipedia.org/wiki/Windows_Notepad), but with dark mode support.
+In addition to `controls_demo` and `dialog_app_demo` the [demos folder](demos/) also contains the following demos:
 
-Demo `Editor` demonstrates various dialog types (open/save file, page setup, print, search, replace, font select), printing on a printer and how localisation can be implemented via (optional) external `resources_<locale>.dll` files. The core application is english localized, but if a `resources_<locale>.dll` matching the user's locale (e.g. `resources_de_DE.dll` or `resources_fr_FR.dll`) is found at runtime (in the app's companion folder `data`), this will be used instead.
+### Editor
+
+`Editor` is basically a clone/rewrite of classic [Windows Notepad](https://en.wikipedia.org/wiki/Windows_Notepad), but with dark mode support. It demonstrates various dialog types (open/save file, page setup, print, search, replace, font select), printing on a printer and how localisation can be implemented via (optional) external `resources_<locale>.dll` files. The core application is english localized, but if a `resources_<locale>.dll` matching the user's locale (e.g. `resources_de_DE.dll` or `resources_fr_FR.dll`) is found at runtime (in the app's companion folder `data`), this will be used instead.
 
 ![](screenshots/editor_dark.png)
+
+### WordPadX
+
+A clone of classic (pre Win 7) [Windows WordPad](https://en.wikipedia.org/wiki/WordPad) written in pure Python.
+
+Differences to original WordPad:
+* No tab stop ruler (but tab stops can be edited per paragraph via tabs dialog)
+* No print preview
+* No support for embedded OLE objects (pointless), only images. Images can be embedded either by dropping them into the editor, via menu or via clipboard.
+* Dropping a document into the editor loads the document (instead of embedding it).
+* Natively supported document formats: .rtf and .txt. If [pandoc.exe](https://github.com/jgm/pandoc/releases) is found in the system path, the following document formats are also supported: .docx .odt .md .htm .epub
+* Localized only for english and german (more languages can be added by duplicating and editing .json files in the resources folder)
+
+![](screenshots/wordpadx.png)

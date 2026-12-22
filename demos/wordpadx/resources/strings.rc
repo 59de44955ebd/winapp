@@ -1,0 +1,50 @@
+#include "resources.h"
+
+STRINGTABLE DISCARDABLE
+BEGIN
+  IDS_UNTITLED "Document"
+
+  IDS_NEW "New"
+  IDS_OPEN "Open"
+  IDS_SAVE "Save"
+  IDS_PRINT "Print"
+  IDS_FIND "Find"
+  IDS_CUT "Cut"
+  IDS_COPY "Copy"
+  IDS_PASTE "Paste"
+  IDS_UNDO "Undo"
+
+  IDS_BOLD "Bold"
+  IDS_ITALIC "Italic"
+  IDS_UNDERLINE "Underline"
+  IDS_COLOR "Color"
+  IDS_ALIGN_LEFT "Align left"
+  IDS_ALIGN_CENTER "Center"
+  IDS_ALIGN_RIGHT "Align Right"
+  IDS_BULLET_STYLE "Bullet Style"
+  IDS_LINE_SPACING "Line Spacing"
+
+  IDS_UNSUPPORTED_FILE "Unsupported file format"
+  IDS_FILE_NOT_FOUND "File {} could not be found."
+  IDS_TEXT_ONLY_FORMAT "You are about to save the document in a Text-Only format, which will remove all formatting. Are you sure you want to do this?"
+  IDS_SAVE_CHANGES "Do you want to save changes to {}?"
+  IDS_SEARCH_FINISHED "{} has finished searching the document."
+
+  IDS_ALL_DOCUMENTS "All Documents"
+  IDS_ALL_FILES "All Files"
+  IDS_ALL_IMAGES "All Images"
+
+  IDS_LEFT "Left"
+  IDS_RIGHT "Right"
+  IDS_CENTER "Center"
+
+  IDS_UNKNOWN_ERROR "Unknown error"
+
+  IDS_EDIT "Edit"
+  IDS_INSERT "Insert"
+  IDS_FORMAT "Format"
+
+  IDS_ABOUT_CAPTION "About {}"
+  IDS_ABOUT_TEXT "{} v{}.{}\n\nA clone of classic MS Wordpad written in pure Python, based on native Windows controls and ctypes/libffi.\n\nBy default it can open and save .rtf and .txt documents.\n\nIf you put pandoc.exe into the WordPadX directory or the system path, it can also open and save the following document types:\n• docx (MS Word)\n• epub\n• htm/html\n• md (Markdown)\n• odt (OpenOffice/LibreOffice Writer)\n"
+
+END

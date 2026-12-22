@@ -1,0 +1,80 @@
+#include "windows.h"
+#include "resources.h"
+
+MAIN_MENU MENU
+BEGIN
+  POPUP "&File"
+  BEGIN
+    MENUITEM "&New...\tCtrl+N",IDM_NEW
+    MENUITEM "&Open...\tCtrl+O",IDM_OPEN
+    MENUITEM "&Save\tCtrl+S",IDM_SAVE
+    MENUITEM "Save &As...",IDM_SAVE_AS
+    MENUITEM SEPARATOR
+    MENUITEM "&Print...\tCtrl+P",IDM_PRINT
+    MENUITEM "Page Set&up...",IDM_PAGE_SETUP
+    MENUITEM SEPARATOR
+    MENUITEM "E&xit",IDM_EXIT
+  END
+  POPUP "&Edit"
+  BEGIN
+    MENUITEM "&Undo\tCtrl+Z",IDM_UNDO
+    MENUITEM "&Redo\tCtrl+Y",IDM_REDO
+    MENUITEM SEPARATOR
+    MENUITEM "Cu&t\tCtrl+X",IDM_CUT,GRAYED
+    MENUITEM "&Copy\tCtrl+C",IDM_COPY,GRAYED
+    MENUITEM "&Paste\tCtrl+V",IDM_PASTE
+    MENUITEM "Cle&ar\tDel",IDM_CLEAR,GRAYED
+    MENUITEM "Select A&ll\tCtrl+A",IDM_SELECT_ALL
+    MENUITEM SEPARATOR
+    MENUITEM "&Find...\tCtrl+F",IDM_FIND,GRAYED
+    MENUITEM "Find &Next\tF3",IDM_FIND_NEXT,GRAYED
+    MENUITEM "R&eplace...\tCtrl+H",IDM_REPLACE,GRAYED
+  END
+  POPUP "&View"
+  BEGIN
+    MENUITEM "&Word Wrap",IDM_WORD_WRAP
+    MENUITEM SEPARATOR
+    POPUP "&Zoom"
+    BEGIN
+      MENUITEM "Zoom &In\tAlt+Plus",IDM_ZOOM_IN
+      MENUITEM "Zoom &Out\tAlt+Minus",IDM_ZOOM_OUT
+      MENUITEM "&Restore Default\tAlt+0",IDM_RESTORE_DEFAULT_ZOOM
+    END
+    MENUITEM SEPARATOR
+    MENUITEM "&Toolbar",IDM_TOOLBAR
+    MENUITEM "&Format Bar",IDM_FORMAT_BAR
+    MENUITEM "&Status Bar",IDM_STATUS_BAR
+  END
+  POPUP "&Insert"
+  BEGIN
+    MENUITEM "&Date and Time...",IDM_DATE_AND_TIME
+    MENUITEM "&Image...",IDM_IMAGE
+  END
+  POPUP "F&ormat"
+  BEGIN
+    MENUITEM "&Font...",IDM_FONT
+    POPUP "&Line Spacing"
+    BEGIN
+      MENUITEM "1.0",IDM_LINE_SPACING_1
+      MENUITEM "1.15",IDM_LINE_SPACING_115,CHECKED
+      MENUITEM "1.5",IDM_LINE_SPACING_15
+      MENUITEM "2",IDM_LINE_SPACING_2
+    END
+    POPUP "&Bullet Style"
+    BEGIN
+      MENUITEM "None",IDM_BULLET_STYLE_NONE,CHECKED
+      MENUITEM "Bullets",IDM_BULLET_STYLE_BULLET
+      MENUITEM "Arabic Numerals",IDM_BULLET_STYLE_ARABIC
+      MENUITEM "Letters (Lower Case)",IDM_BULLET_STYLE_LCLETTER
+      MENUITEM "Letters (Upper Case)",IDM_BULLET_STYLE_UCLETTER
+      MENUITEM "Roman Numerals (Lower Case)",IDM_BULLET_STYLE_LCROMAN
+      MENUITEM "Roman Numerals (Upper Case)",IDM_BULLET_STYLE_UCROMAN
+    END
+    MENUITEM "&Paragraph...",IDM_PARAGRAPH
+    MENUITEM "&Tabs...",IDM_TABS
+  END
+  POPUP "&Help"
+  BEGIN
+    MENUITEM "&About...\tF1",IDM_ABOUT
+  END
+END

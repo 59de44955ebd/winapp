@@ -149,7 +149,7 @@ for /F %%d in ('dir /s /b /ad^|sort /r') do (
 
 cd "%DIR%"
 set PATH=C:\Program Files (x86)\NSIS;%PATH%
-makensis "nsis\make-installer-%APP_NAME%.nsi"
+makensis "nsis\make-installer.nsi"
 del nsis\uninstall_list.nsh
 exit /B
 
