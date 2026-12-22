@@ -59,10 +59,12 @@ class Main(MainWin):
         self._word_wrap = bool(settings_dict.get('word_wrap', 1))
         self._show_statusbar = bool(settings_dict.get('show_statusbar', 1))
         self._theme_id = IDM_THEME_AUTO + settings_dict.get('theme', 0)
+
         try:
             self._font = eval(settings_dict.get('font'))
         except:
-            self._font = ('Consolas', 12, 400, False)
+            self._font = ('Consolas', 12, 400, False, False)
+
         try:
             left, top, width, height = eval(settings_dict.get('rect'))
         except:

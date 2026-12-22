@@ -296,11 +296,11 @@ class Window():
     ########################################
     #
     ########################################
-    def set_font(self, font_name=None, font_size=8, font_weight=FW_DONTCARE, font_italic=FALSE, h_font=None):
+    def set_font(self, font_name=None, font_size=8, font_weight=FW_DONTCARE, font_italic=False, font_underline=False, h_font=None):
         if h_font is None:
             if font_name:
                 cHeight = -kernel32.MulDiv(font_size, DPI_Y, 72)
-                h_font = gdi32.CreateFontW(cHeight, 0, 0, 0, font_weight, int(font_italic), FALSE, FALSE, ANSI_CHARSET, OUT_TT_PRECIS,
+                h_font = gdi32.CreateFontW(cHeight, 0, 0, 0, font_weight, int(font_italic), int(font_underline), FALSE, ANSI_CHARSET, OUT_TT_PRECIS,
                         CLIP_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, font_name)
             else:
                 h_font = H_FONT_SHELL
