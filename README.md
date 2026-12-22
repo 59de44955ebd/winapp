@@ -224,13 +224,13 @@ In addition to `controls_demo` and `dialog_app_demo` the [demos folder](demos/) 
 
 ### Editor
 
-`Editor` is basically a clone/rewrite of classic [Windows Notepad](https://en.wikipedia.org/wiki/Windows_Notepad), but with dark mode support. It demonstrates various dialog types (open/save file, page setup, print, search, replace, font select), printing on a printer and how localisation can be implemented via (optional) external `resources_<locale>.dll` files. The core application is english localized, but if a `resources_<locale>.dll` matching the user's locale (e.g. `resources_de_DE.dll` or `resources_fr_FR.dll`) is found at runtime (in the app's companion folder `data`), this will be used instead.
+[Editor](demos/editor/) is basically a clone/rewrite of classic [Windows Notepad](https://en.wikipedia.org/wiki/Windows_Notepad), but with dark mode support. It demonstrates various dialog types (open/save file, page setup, print, search, replace, font select), printing on a printer and how localisation can be implemented via (optional) external `resources_<locale>.dll` files. The core application is english localized, but if a `resources_<locale>.dll` matching the user's locale (e.g. `resources_de_DE.dll` or `resources_fr_FR.dll`) is found at runtime (in the app's companion folder `data`), this will be used instead.
 
 ![](screenshots/editor_dark.png)
 
 ### WordPadX
 
-A clone of classic (pre Win 7) [Windows WordPad](https://en.wikipedia.org/wiki/WordPad) written in pure Python.
+[WordPadX](demos/wordpadx/) is a clone of classic (pre Win 7) [Windows WordPad](https://en.wikipedia.org/wiki/WordPad) written in pure Python.
 
 Differences to original WordPad:
 * No tab stop ruler (but tab stops can be edited per paragraph via tabs dialog)
