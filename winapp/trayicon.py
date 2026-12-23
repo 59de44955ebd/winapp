@@ -1,6 +1,4 @@
-import uuid
-
-from ctypes import Union, Structure, sizeof, byref
+from ctypes import Structure, sizeof, byref, windll, POINTER
 from ctypes.wintypes import *
 
 from winapp.const import *
@@ -9,11 +7,17 @@ from winapp.dlls import *
 ID_TRAYICON = 300
 MSG_TRAYICON = 1025
 
-class _TimeoutVersionUnion(Union):
+# Private, we don't want to mess with other GUID definitions
+class _GUID(Structure):
     _fields_ = [
-        ('uTimeout', UINT),
-        ('uVersion', UINT),
+        ('Data1', ULONG),
+        ('Data2', USHORT),
+        ('Data3', USHORT),
+        ('Data4', BYTE * 8),
     ]
+
+rpcrt4 = windll.Rpcrt4
+rpcrt4.UuidCreateSequential.argtypes = (POINTER(_GUID),)
 
 class NOTIFYICONDATAW(Structure):
     def __init__(self, *args, **kwargs):
@@ -30,15 +34,15 @@ class NOTIFYICONDATAW(Structure):
         ('dwState', DWORD),
         ('dwStateMask', DWORD),
         ('szInfo', WCHAR * 256),
-        ('union', _TimeoutVersionUnion),
+        ('_union', UINT),  # uTimeout or uVersion
         ('szInfoTitle', WCHAR * 64),
         ('dwInfoFlags', DWORD),
-        ('guidItem', BYTE * 16),  # GUID - but we don't want to depend on winapp.comtypes
+        ('guidItem', _GUID),
         ('hBalloonIcon', HICON),
     ]
 
 
-class TrayIcon(object):
+class TrayIcon():
 
     def __init__(
         self,
@@ -57,9 +61,9 @@ class TrayIcon(object):
         self.trayiconinfo.hIcon = h_icon
         self.trayiconinfo.szTip = tooltip
         self.trayiconinfo.dwState = NIS_SHAREDICON
-        self.trayiconinfo.union.uTimeout = message_timeout
+        self.trayiconinfo._union = message_timeout
         self.trayiconinfo.dwInfoFlags = NIIF_INFO
-        self.trayiconinfo.guidItem = (BYTE * 16)(*bytearray(uuid.uuid4().bytes))
+        rpcrt4.UuidCreateSequential(byref(self.trayiconinfo.guidItem))
         self.trayiconinfo.hBalloonIcon = 0
         if show:
             self.show()
@@ -70,7 +74,7 @@ class TrayIcon(object):
     def show(self, flag=True):
         ok = shell32.Shell_NotifyIconW(NIM_ADD if flag else NIM_DELETE, byref(self.trayiconinfo))
         if flag:
-            self.trayiconinfo.union.uVersion = 4
+            self.trayiconinfo._union = 4
             ok = shell32.Shell_NotifyIconW(NIM_SETVERSION, byref(self.trayiconinfo))
 
     def notify(self, info, info_title='', flags=NIIF_INFO):
@@ -107,8 +111,8 @@ if __name__ == '__main__':
     from winapp.mainwin import *
     from winapp.themes import *
 
-    main = MainWin(width=240, height=240, window_text='TrayIcon')
-    trayicon = TrayIcon(main, tooltip='TrayIcon Demo')
+    main = MainWin(width = 240, height = 240, window_text = 'TrayIcon')
+    trayicon = TrayIcon(main, tooltip = 'TrayIcon Demo')
 
     # Show a dark tray menu if system uses dark mode (for start menu etc.).
     if reg_should_use_dark_mode(True):

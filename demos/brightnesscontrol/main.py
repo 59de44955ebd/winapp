@@ -88,7 +88,7 @@ class Main(MainWin):
                 user32.SystemParametersInfoA(SPI_GETWORKAREA, NULL, byref(rc), NULL)
                 pt = POINT(GET_X_LPARAM(wparam), rc.bottom)
                 self.set_foreground_window()
-                item_id = user32.TrackPopupMenuEx(self.h_menu_popup, TPM_RETURNCMD, pt.x, pt.y, self.hwnd, 0)
+                item_id = user32.TrackPopupMenuEx(self.h_menu_popup, TPM_RETURNCMD | TPM_BOTTOMALIGN, pt.x, pt.y, self.hwnd, 0)
                 user32.PostMessageW(self.hwnd, WM_NULL, 0, 0)
                 if item_id == IDM_ABOUT:
                     show_message_box_themed(

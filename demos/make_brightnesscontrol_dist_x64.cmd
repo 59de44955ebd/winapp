@@ -34,6 +34,8 @@ pyinstaller --noupx -w -n "%APP_NAME%" -i NONE -r "%APP_DIR%\resources.dll" -D "
 --exclude-module urllib ^
 --exclude-module zipfile
 
+rd /s /q "%TMP%\winapp" 2>nul
+
 echo.
 echo ****************************************
 echo Optimizing dist folder...
