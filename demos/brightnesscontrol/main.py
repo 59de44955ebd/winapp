@@ -29,7 +29,7 @@ class Main(MainWin):
     ########################################
     #
     ########################################
-    def __init__(self, args=[]):
+    def __init__(self):
         system_is_dark = reg_should_use_dark_mode(True)
 
         # Get taskbar rect

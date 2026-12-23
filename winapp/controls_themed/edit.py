@@ -13,6 +13,7 @@ class Edit(Edit):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.has_client_edge = user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE) & WS_EX_CLIENTEDGE
+        self.is_read_only = user32.GetWindowLongW(self.hwnd, GWL_STYLE) & ES_READONLY
 
     ########################################
     #
@@ -30,7 +31,7 @@ class Edit(Edit):
         uxtheme.SetWindowTheme(self.hwnd, 'DarkMode_Explorer' if is_dark else 'Explorer', None)
 
         if is_dark:
-            self.parent_window.register_message_callback(WM_CTLCOLOREDIT, self._on_WM_CTLCOLOREDIT)
+            self.parent_window.register_message_callback(WM_CTLCOLORSTATIC if self.is_read_only else WM_CTLCOLOREDIT, self._on_WM_CTLCOLOREDIT)
             if self.has_client_edge:
                 # Replace client edge with border
                 ex_style = user32.GetWindowLongW(self.hwnd, GWL_EXSTYLE)
@@ -40,7 +41,7 @@ class Edit(Edit):
                 user32.SetWindowPos(self.hwnd, 0, 0,0, 0,0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED)
 
         else:
-            self.parent_window.unregister_message_callback(WM_CTLCOLOREDIT, self._on_WM_CTLCOLOREDIT)
+            self.parent_window.unregister_message_callback(WM_CTLCOLORSTATIC if self.is_read_only else WM_CTLCOLOREDIT, self._on_WM_CTLCOLOREDIT)
             if self.has_client_edge:
                 # Replace border with client edge
                 style = user32.GetWindowLongW(self.hwnd, GWL_STYLE)

@@ -107,7 +107,11 @@ A nice little tool for creating and editing such dialogs - as well as dealing wi
 
 <img src="screenshots/resed.png" alt="drawing" width="400"/>
 
-A copy of ResEd can be found in the [utilities folder](/utilities/ResEd). This folder also contains copies of [Resource Hacker](https://www.angusj.com/resourcehacker/) (for inspecting and editing resources in binaries) and [Control Spy](https://learn.microsoft.com/en-us/windows/win32/controls/control-spy) (for inspecting received messages and sent notifications of various Windows controls).
+A copy of ResEd can be found in the [utilities folder](/utilities/ResEd). This folder also contains copies of the following development tools: 
+
+* [Resource Hacker](https://www.angusj.com/resourcehacker/) - tool for inspecting and editing resources in binaries
+* [Control Spy](https://learn.microsoft.com/en-us/windows/win32/controls/control-spy) - tool for inspecting received messages and sent notifications of various Windows controls
+* [DropViewer](https://github.com/59de44955ebd/DropViewer) - tool based on Python and WinApp for inspecting Windows drop and clipboard data
 
 ## Controls
 

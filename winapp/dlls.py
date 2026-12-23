@@ -208,6 +208,7 @@ kernel32.WaitForSingleObject.argtypes = (HANDLE, DWORD)
 ########################################
 ole32.CoWaitForMultipleHandles.argtypes = (DWORD, DWORD, ULONG, LPHANDLE, LPDWORD)
 ole32.CreateStreamOnHGlobal.argtypes = (HGLOBAL, BOOL, LPVOID)  #POINTER(POINTER(IStream)))
+ole32.OleInitialize.argtypes = (LPVOID,)
 
 ########################################
 # shell32
