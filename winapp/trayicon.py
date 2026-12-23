@@ -17,7 +17,7 @@ class _GUID(Structure):
     ]
 
 rpcrt4 = windll.Rpcrt4
-rpcrt4.UuidCreateSequential.argtypes = (POINTER(_GUID),)
+rpcrt4.UuidCreate.argtypes = (POINTER(_GUID),)
 
 class NOTIFYICONDATAW(Structure):
     def __init__(self, *args, **kwargs):
@@ -63,7 +63,7 @@ class TrayIcon():
         self.trayiconinfo.dwState = NIS_SHAREDICON
         self.trayiconinfo._union = message_timeout
         self.trayiconinfo.dwInfoFlags = NIIF_INFO
-        rpcrt4.UuidCreateSequential(byref(self.trayiconinfo.guidItem))
+        rpcrt4.UuidCreate(byref(self.trayiconinfo.guidItem))
         self.trayiconinfo.hBalloonIcon = 0
         if show:
             self.show()
